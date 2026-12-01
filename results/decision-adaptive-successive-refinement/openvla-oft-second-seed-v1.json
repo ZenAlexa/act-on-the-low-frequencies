@@ -1,0 +1,258 @@
+{
+  "contrasts": [
+    {
+      "arm": "freq_2",
+      "arm_losses": 3,
+      "arm_wins": 8,
+      "exact_sign_test_p_value": 0.2265625,
+      "non_inferior": true,
+      "non_inferiority_p_value": 0.001953125,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "pooled_non_inferior": true,
+      "pooled_non_inferiority_p_value": 3.814697265625e-05,
+      "pooled_success_delta_points": 0.6000000000000005,
+      "pooled_task_seed_units": 20,
+      "reference": "quantized_full",
+      "seed7_non_inferiority_p_value": 0.01171875,
+      "success_delta_points": 1.0000000000000009,
+      "suite": "libero_spatial",
+      "task_success_differences_points": [
+        0.0,
+        0.0,
+        2.0000000000000018,
+        2.0000000000000018,
+        0.0,
+        2.0000000000000018,
+        2.0000000000000018,
+        -2.0000000000000018,
+        4.0000000000000036,
+        0.0
+      ]
+    },
+    {
+      "arm": "freq_4",
+      "arm_losses": 4,
+      "arm_wins": 3,
+      "exact_sign_test_p_value": 1.0,
+      "non_inferior": true,
+      "non_inferiority_p_value": 0.015625,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "pooled_non_inferior": true,
+      "pooled_non_inferiority_p_value": 5.7220458984375e-05,
+      "pooled_success_delta_points": 5.551115123125783e-16,
+      "pooled_task_seed_units": 20,
+      "reference": "quantized_full",
+      "seed7_non_inferiority_p_value": 0.001953125,
+      "success_delta_points": -0.19999999999999907,
+      "suite": "libero_spatial",
+      "task_success_differences_points": [
+        0.0,
+        0.0,
+        0.0,
+        2.0000000000000018,
+        -2.0000000000000018,
+        0.0,
+        2.0000000000000018,
+        0.0,
+        -3.9999999999999925,
+        0.0
+      ]
+    },
+    {
+      "arm": "freq_2",
+      "arm_losses": 26,
+      "arm_wins": 20,
+      "exact_sign_test_p_value": 0.4613911821367651,
+      "non_inferior": false,
+      "non_inferiority_p_value": 0.31640625,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "pooled_non_inferior": false,
+      "pooled_non_inferiority_p_value": 0.397613525390625,
+      "pooled_success_delta_points": -1.7,
+      "pooled_task_seed_units": 20,
+      "reference": "quantized_full",
+      "seed7_non_inferiority_p_value": 0.6640625,
+      "success_delta_points": -1.1999999999999988,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -2.0000000000000018,
+        2.0000000000000018,
+        0.0,
+        4.0000000000000036,
+        -2.0000000000000018,
+        2.0000000000000018,
+        -7.9999999999999964,
+        2.0000000000000018,
+        -6.000000000000005,
+        -3.9999999999999925
+      ]
+    },
+    {
+      "arm": "freq_4",
+      "arm_losses": 1,
+      "arm_wins": 3,
+      "exact_sign_test_p_value": 0.625,
+      "non_inferior": true,
+      "non_inferiority_p_value": 0.0009765625,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "pooled_non_inferior": true,
+      "pooled_non_inferiority_p_value": 1.9073486328125e-06,
+      "pooled_success_delta_points": 0.3999999999999998,
+      "pooled_task_seed_units": 20,
+      "reference": "quantized_full",
+      "seed7_non_inferiority_p_value": 0.001953125,
+      "success_delta_points": 0.40000000000000036,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        0.0,
+        2.0000000000000018,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0000000000000018,
+        0.0
+      ]
+    }
+  ],
+  "decision": {
+    "libero10_replicates": true,
+    "spatial_replicates": true
+  },
+  "protocol": "openvla-oft-second-seed-protocol.json",
+  "schema": "openvla-oft-second-seed-v1",
+  "summaries": [
+    {
+      "arm": "quantized_full",
+      "call_time": {
+        "codec": {
+          "calls": 6725,
+          "median_ms": 0.33433549106121063,
+          "p90_ms": 0.42285025119781494
+        },
+        "policy": {
+          "calls": 6725,
+          "median_ms": 93.83038803935051,
+          "p90_ms": 116.27806909382343
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 6725,
+      "success_percentage": 98.0,
+      "successes": 490,
+      "suite": "libero_spatial"
+    },
+    {
+      "arm": "freq_2",
+      "call_time": {
+        "codec": {
+          "calls": 6653,
+          "median_ms": 0.3129970282316208,
+          "p90_ms": 0.3916975110769272
+        },
+        "policy": {
+          "calls": 6653,
+          "median_ms": 74.07256215810776,
+          "p90_ms": 114.06366340816021
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 720.0,
+      "policy_calls": 6653,
+      "success_percentage": 99.0,
+      "successes": 495,
+      "suite": "libero_spatial"
+    },
+    {
+      "arm": "freq_4",
+      "call_time": {
+        "codec": {
+          "calls": 6708,
+          "median_ms": 0.31387805938720703,
+          "p90_ms": 0.39526261389255524
+        },
+        "policy": {
+          "calls": 6708,
+          "median_ms": 74.76755976676941,
+          "p90_ms": 111.09158024191856
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 952.0,
+      "policy_calls": 6708,
+      "success_percentage": 97.8,
+      "successes": 489,
+      "suite": "libero_spatial"
+    },
+    {
+      "arm": "quantized_full",
+      "call_time": {
+        "codec": {
+          "calls": 17328,
+          "median_ms": 0.32096728682518005,
+          "p90_ms": 0.3777984529733658
+        },
+        "policy": {
+          "calls": 17328,
+          "median_ms": 113.29600401222706,
+          "p90_ms": 155.92212788760662
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 17328,
+      "success_percentage": 91.8,
+      "successes": 459,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "freq_2",
+      "call_time": {
+        "codec": {
+          "calls": 17522,
+          "median_ms": 0.2952609211206436,
+          "p90_ms": 0.35424157977104187
+        },
+        "policy": {
+          "calls": 17522,
+          "median_ms": 95.02872452139854,
+          "p90_ms": 159.05588492751122
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 720.0,
+      "policy_calls": 17522,
+      "success_percentage": 90.6,
+      "successes": 453,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "freq_4",
+      "call_time": {
+        "codec": {
+          "calls": 17329,
+          "median_ms": 0.3056805580854416,
+          "p90_ms": 0.36188773810863495
+        },
+        "policy": {
+          "calls": 17329,
+          "median_ms": 81.47767558693886,
+          "p90_ms": 120.11940591037273
+        }
+      },
+      "episode_count": 500,
+      "payload_bits_per_call": 952.0,
+      "policy_calls": 17329,
+      "success_percentage": 92.2,
+      "successes": 461,
+      "suite": "libero_10"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "episode_count_per_suite_mode": 500,
+  "ratios": [
+    {
+      "bit_ratio": 1.4665565620948495,
+      "call_ratio": 2.045784784098698,
+      "exact_sign_test_p_value": 0.296206368599087,
+      "paired_episode_count": 500,
+      "paired_success_delta_interval_points": [
+        -3.6484810705761177,
+        0.8484810705761175
+      ],
+      "prefix_losses": 20,
+      "prefix_wins": 13,
+      "success_delta": -1.4000000000000057,
+      "suite": "libero_goal"
+    },
+    {
+      "bit_ratio": 1.4186475305913975,
+      "call_ratio": 1.978953698135899,
+      "exact_sign_test_p_value": 1.0,
+      "paired_episode_count": 500,
+      "paired_success_delta_interval_points": [
+        -1.7180803587790796,
+        1.31808035877908
+      ],
+      "prefix_losses": 8,
+      "prefix_wins": 7,
+      "success_delta": -0.20000000000000284,
+      "suite": "libero_spatial"
+    }
+  ],
+  "schema": "openvla-oft-official-scale-v1",
+  "suite_count": 2,
+  "summaries": [
+    {
+      "episode_count": 500,
+      "execution_mode": "depth8",
+      "policy_calls": 7295,
+      "success_percentage": 97.0,
+      "successes": 485,
+      "suite": "libero_goal",
+      "task_count": 10,
+      "transmitted_bits": 9687760
+    },
+    {
+      "episode_count": 500,
+      "execution_mode": "prefix-depth4",
+      "policy_calls": 14924,
+      "success_percentage": 95.6,
+      "successes": 478,
+      "suite": "libero_goal",
+      "task_count": 10,
+      "transmitted_bits": 14207648
+    },
+    {
+      "episode_count": 500,
+      "execution_mode": "depth8",
+      "policy_calls": 6652,
+      "success_percentage": 98.4,
+      "successes": 492,
+      "suite": "libero_spatial",
+      "task_count": 10,
+      "transmitted_bits": 8833856
+    },
+    {
+      "episode_count": 500,
+      "execution_mode": "prefix-depth4",
+      "policy_calls": 13164,
+      "success_percentage": 98.2,
+      "successes": 491,
+      "suite": "libero_spatial",
+      "task_count": 10,
+      "transmitted_bits": 12532128
+    }
+  ],
+  "task_count_per_suite": 10,
+  "transmitted_bits_by_received_row_count": {
+    "1": 560,
+    "2": 720,
+    "4": 952,
+    "8": 1328
+  }
+}

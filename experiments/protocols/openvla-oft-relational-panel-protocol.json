@@ -1,0 +1,54 @@
+{
+  "schema": "dsat-openvla-oft-relational-panel-protocol-v1",
+  "frozen_date_utc": "2026-11-07",
+  "registered_before_any_result": true,
+  "question": "On restored states where the executed option fails often and its rivals meet the same continuation noise, do PairGap's signed paired and depth edges certify states that the absolute (Clopper-Pearson) bound on the executed option leaves open, with held-out regret within the tolerance?",
+  "why_this_regime": "Proposition 5(ii): relational evidence decides exactly when the absolute bound of the executed option exceeds the tolerance and a relational path stays within it. The two measured panels (LaRA-VLA, Flex-pi LIBERO-10) hold almost no state whose executed option fails often, because LIBERO policies succeed on 92-99% of episodes. A Gaussian policy lowers success to the range of real-robot deployments and gives every option the same continuation noise.",
+  "policy": "A Gaussian policy whose mean is the released OpenVLA-OFT LIBERO-Goal head (revision c2d0f9fbbd82674683b397ff923168a12f6a307b): every predicted chunk receives independent Gaussian noise on its six arm axes with standard deviation sigma times the checkpoint's (q99 - q01)/2 for that axis; the gripper axis is unchanged.",
+  "states": "LIBERO-Goal tasks 0-9 at official initial state 0 (primary panel, 10 states); tasks 0-9 at official initial state 2 extend the panel if the primary panel completes with time to spare.",
+  "bank": "At each state the policy proposes K = 4 candidate chunks, candidate c drawing its noise from a stream keyed by (suite, task, initial state, c). Option 2c is candidate c's two-row cosine prefix (720 bits) and option 2c + 1 its quantized full code (1,328 bits), both from the codec at scale 10. Option 0 is the executed option.",
+  "continuation": "After the option's chunk the unmodified Gaussian policy runs uncoded to the end of the episode; the noise of its call j under continuation seed s comes from a stream keyed by (suite, task, initial state, s, j), so every option at a state meets the same noise. Every rollout builds a fresh environment, so the decision chunk is identical across seeds.",
+  "seeds": "128 continuation seeds per option. Even seeds certify and odd seeds audit, as in analyze_depth_certificate.py. The panel runs in two passes: seeds 0-63 for every state, then seeds 64-127. The first pass is analyzed at a pair budget of 32, the design of the Flex-pi panel; the complete panel at 64. Both are reported.",
+  "sigma_pilot": {
+    "design": "Goal tasks 0 and 1 at official initial state 1, outside the panel; candidate 0's quantized full code; 16 continuation seeds per state; sigma in {0.1, 0.25, 0.5}.",
+    "rule": "sigma is the smallest grid value whose pilot success over the 32 rollouts lies in [0.40, 0.80]; if none does, the value whose success is closest to 0.60. The rule reads full-code success only, never a certificate or a discordance count.",
+    "reporting": "The pilot is reported and enters no certificate.",
+    "grid_extension": "Amended 2026-11-07 before any panel rollout: on the partial first grid, 0.1 and 0.25 succeeded on every rollout and 0.5 on about one in eight, so the grid did not bracket [0.40, 0.80]. The pilot adds 0.3, 0.35, 0.4 and 0.45 at the same states, seeds and option, and the rule reads the combined grid {0.1, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5}.",
+    "result": {
+      "full_code_successes_of_32": {
+        "0.1": 32,
+        "0.25": 32,
+        "0.3": 28,
+        "0.35": 27,
+        "0.4": 22,
+        "0.5": 9
+      },
+      "partial": {
+        "0.45": "16 of 29; three rollouts of the second state outstanding, which the rule does not read because a smaller value already lies in range"
+      },
+      "selected_sigma": 0.4,
+      "reason": "0.4 is the smallest grid value whose success (0.69) lies in [0.40, 0.80]; 0.3 (0.875) and 0.35 (0.844) lie above it",
+      "selected_utc": "2026-11-07"
+    }
+  },
+  "analysis": "analyze_depth_certificate.py --depth-panel on the wrapped shards, unchanged: arms absolute, unified (absolute, signed paired and depth edges), paired_depth, on_demand_receipt and receive_then_execute_full; error split delta = 0.05, half online and half to the pooled depth calibration, which excludes the certified state; --prefix-bits 720 --full-bits 1328; tolerances 0.10, 0.15 and 0.20.",
+  "decision_rule": {
+    "relational_certifies": "Relational evidence adds certificates if, at the 64-seed budget and the primary tolerance 0.15, the unified arm certifies at least one state that the absolute arm leaves open and no certified state has audit regret above 0.15. The same comparison is reported at 0.10 and 0.20 and at the 32-seed budget of the first pass.",
+    "absent": "If the unified arm certifies no state beyond the absolute arm, the regime is reported as absent at this noise, with every state's discordance counts.",
+    "validity": "Any certified state whose audit regret exceeds its tolerance is reported as a violation."
+  },
+  "controls": "Two seeds per state rerun for option 0 in a separate process; the report gives how many reproduce the logged success and endpoint state.",
+  "reporting": "Every state's failures per option, discordance counts, bounds, witness path, rollouts per decision and audit regret are reported. A missing shard leaves its state out and is reported.",
+  "analysis_owner": "wrap_openvla_oft_relational_panel.py and analyze_depth_certificate.py",
+  "secondary_analysis": {
+    "added_utc": "2026-11-07, before the panel completed",
+    "provenance": "Added after inspecting about 30 seeds of the first panel state, where candidate 0's two-row prefix and its own full code disagreed on 1 of 30 seeds and rival candidates on 6 to 12, and after running the same bank on the Flex-pi LIBERO-10 panel. It is reported as secondary and never replaces the registered four-candidate result.",
+    "bank": "K = 1: candidate 0's two-row prefix (executed) and its own quantized full code, the bank of a deterministic policy such as the released OpenVLA-OFT head; analyze_depth_certificate.py --candidates 1, every other setting unchanged.",
+    "question": "Does the depth edge, calibrated on the other states, certify the prefix against the unreceived full code at states where the absolute bound cannot?",
+    "reported_on": [
+      "this panel at 32 and 64 certification seeds",
+      "the Flex-pi LIBERO-10 panel"
+    ]
+  },
+  "extension_status": "2026-11-07: the initial-state-2 extension was removed from the queue before any of its rollouts started; the primary panel runs as registered."
+}

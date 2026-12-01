@@ -1,0 +1,838 @@
+{
+  "bits": "coefficient bits per call, 56 values per chunk",
+  "protocol": "openvla-oft-rate-success-curves-protocol.json",
+  "reference": "quantized_full",
+  "schema": "dsat-openvla-oft-rate-success-curves-v1",
+  "suites": {
+    "libero_10": {
+      "points": [
+        {
+          "all_official_states": true,
+          "arm": "freq_1",
+          "coefficient_bits_per_call": 56,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 39,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.7763671875,
+          "sign_test_p_value_against_quantized_full": 0.027340133868077935,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 88.2,
+          "successes": 441,
+          "suite": "libero_10",
+          "wins_against_quantized_full": 21
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_2",
+          "coefficient_bits_per_call": 112,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 26,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.31640625,
+          "sign_test_p_value_against_quantized_full": 0.4613911821367651,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 90.6,
+          "successes": 453,
+          "suite": "libero_10",
+          "wins_against_quantized_full": 20
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_4",
+          "coefficient_bits_per_call": 224,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 1,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.0009765625,
+          "sign_test_p_value_against_quantized_full": 0.625,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 92.2,
+          "successes": 461,
+          "suite": "libero_10",
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "quantized_full",
+          "coefficient_bits_per_call": 448,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "passes_registered_test": true,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 91.8,
+          "successes": 459,
+          "suite": "libero_10"
+        },
+        {
+          "all_official_states": false,
+          "arm": "time_samples_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "waypoints",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 82,
+          "losses_against_quantized_full": 86,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 92.0,
+          "sign_test_p_value_against_cosine_reference": 4.1359030627651384e-25,
+          "sign_test_p_value_against_quantized_full": 2.5849394142282115e-26,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -82.0,
+          "success_percentage": 6.0,
+          "successes": 6,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": false,
+          "arm": "time_samples_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 100,
+          "extends": false,
+          "family": "waypoints",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 24,
+          "losses_against_quantized_full": 25,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 92.0,
+          "sign_test_p_value_against_cosine_reference": 0.00017999112606048584,
+          "sign_test_p_value_against_quantized_full": 0.00032491423189640045,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -20.0,
+          "success_percentage": 72.0,
+          "successes": 72,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 4,
+          "wins_against_quantized_full": 5
+        },
+        {
+          "all_official_states": true,
+          "arm": "time_samples_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "waypoints",
+          "losses_against_cosine_reference": 33,
+          "losses_against_quantized_full": 32,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.40625,
+          "sign_test_p_value_against_cosine_reference": 0.22880554123435617,
+          "sign_test_p_value_against_quantized_full": 0.3496819529836849,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -2.000000000000001,
+          "success_percentage": 90.2,
+          "successes": 451,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 23,
+          "wins_against_quantized_full": 24
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 88,
+          "losses_against_quantized_full": 92,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 92.0,
+          "sign_test_p_value_against_cosine_reference": 6.462348535570529e-27,
+          "sign_test_p_value_against_quantized_full": 4.0389678347315804e-28,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -88.0,
+          "success_percentage": 0.0,
+          "successes": 0,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 59,
+          "losses_against_quantized_full": 59,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 92.0,
+          "sign_test_p_value_against_cosine_reference": 3.469446951953614e-18,
+          "sign_test_p_value_against_quantized_full": 3.469446951953614e-18,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -59.0,
+          "success_percentage": 33.0,
+          "successes": 33,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_3",
+          "coefficient_bits_per_call": 168,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 40,
+          "losses_against_quantized_full": 39,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.4140625,
+          "sign_test_p_value_against_cosine_reference": 0.3424709984198679,
+          "sign_test_p_value_against_quantized_full": 0.4766877934342755,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -1.8000000000000014,
+          "success_percentage": 90.4,
+          "successes": 452,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 31,
+          "wins_against_quantized_full": 32
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 19,
+          "losses_against_quantized_full": 19,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.00390625,
+          "sign_test_p_value_against_cosine_reference": 0.15240777196147803,
+          "sign_test_p_value_against_quantized_full": 0.09191454981585423,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 2.1999999999999984,
+          "success_percentage": 94.4,
+          "successes": 472,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 30,
+          "wins_against_quantized_full": 32
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_8",
+          "coefficient_bits_per_call": 448,
+          "cosine_reference": "quantized_full",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 13,
+          "losses_against_quantized_full": 13,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 91.8,
+          "registered_non_inferiority_p_value": 0.01171875,
+          "sign_test_p_value_against_cosine_reference": 0.009559878856634896,
+          "sign_test_p_value_against_quantized_full": 0.009559878856634896,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 3.5999999999999988,
+          "success_percentage": 95.4,
+          "successes": 477,
+          "suite": "libero_10",
+          "wins_against_cosine_reference": 31,
+          "wins_against_quantized_full": 31
+        }
+      ],
+      "seed": 8,
+      "smallest_passing_bits": {
+        "binning": 224,
+        "cosine_rows": 224,
+        "waypoints": 448
+      }
+    },
+    "libero_goal": {
+      "points": [
+        {
+          "all_official_states": true,
+          "arm": "freq_1",
+          "coefficient_bits_per_call": 56,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 8,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.064453125,
+          "sign_test_p_value_against_quantized_full": 0.6476058959960938,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 97.6,
+          "successes": 488,
+          "suite": "libero_goal",
+          "wins_against_quantized_full": 11
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_2",
+          "coefficient_bits_per_call": 112,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 8,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.00390625,
+          "sign_test_p_value_against_quantized_full": 1.0,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 97.2,
+          "successes": 486,
+          "suite": "libero_goal",
+          "wins_against_quantized_full": 9
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_4",
+          "coefficient_bits_per_call": 224,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 1,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.0009765625,
+          "sign_test_p_value_against_quantized_full": 0.625,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 97.4,
+          "successes": 487,
+          "suite": "libero_goal",
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "quantized_full",
+          "coefficient_bits_per_call": 448,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "passes_registered_test": true,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 97.0,
+          "successes": 485,
+          "suite": "libero_goal"
+        },
+        {
+          "all_official_states": false,
+          "arm": "time_samples_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "waypoints",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 84,
+          "losses_against_quantized_full": 84,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "sign_test_p_value_against_cosine_reference": 1.0339757656912846e-25,
+          "sign_test_p_value_against_quantized_full": 1.0339757656912846e-25,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -84.0,
+          "success_percentage": 15.0,
+          "successes": 15,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": true,
+          "arm": "time_samples_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 500,
+          "family": "waypoints",
+          "losses_against_cosine_reference": 18,
+          "losses_against_quantized_full": 18,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.34375,
+          "sign_test_p_value_against_cosine_reference": 0.26493089646101,
+          "sign_test_p_value_against_quantized_full": 0.361594608053565,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -1.399999999999999,
+          "success_percentage": 95.8,
+          "successes": 479,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 11,
+          "wins_against_quantized_full": 12
+        },
+        {
+          "all_official_states": true,
+          "arm": "time_samples_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "waypoints",
+          "losses_against_cosine_reference": 15,
+          "losses_against_quantized_full": 14,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.140625,
+          "sign_test_p_value_against_cosine_reference": 0.42435622215270996,
+          "sign_test_p_value_against_quantized_full": 0.6900379657745361,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -1.0000000000000009,
+          "success_percentage": 96.4,
+          "successes": 482,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 10,
+          "wins_against_quantized_full": 11
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 95,
+          "losses_against_quantized_full": 95,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "sign_test_p_value_against_cosine_reference": 5.048709793414476e-29,
+          "sign_test_p_value_against_quantized_full": 5.048709793414476e-29,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -95.0,
+          "success_percentage": 4.0,
+          "successes": 4,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 58,
+          "losses_against_quantized_full": 59,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "sign_test_p_value_against_cosine_reference": 6.938893903907228e-18,
+          "sign_test_p_value_against_quantized_full": 3.469446951953614e-18,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -58.0,
+          "success_percentage": 40.0,
+          "successes": 40,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_3",
+          "coefficient_bits_per_call": 168,
+          "cosine_reference": "freq_4",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": false,
+          "losses_against_cosine_reference": 7,
+          "losses_against_quantized_full": 7,
+          "passes_registered_test": null,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "sign_test_p_value_against_cosine_reference": 0.0703125,
+          "sign_test_p_value_against_quantized_full": 0.0703125,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -5.999999999999998,
+          "success_percentage": 93.0,
+          "successes": 93,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 1,
+          "wins_against_quantized_full": 1
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 11,
+          "losses_against_quantized_full": 11,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.0078125,
+          "sign_test_p_value_against_cosine_reference": 1.0,
+          "sign_test_p_value_against_quantized_full": 0.6900379657745361,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 0.20000000000000023,
+          "success_percentage": 97.6,
+          "successes": 488,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 12,
+          "wins_against_quantized_full": 14
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_8",
+          "coefficient_bits_per_call": 448,
+          "cosine_reference": "quantized_full",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 11,
+          "losses_against_quantized_full": 11,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 97.0,
+          "registered_non_inferiority_p_value": 0.001953125,
+          "sign_test_p_value_against_cosine_reference": 0.8388197422027588,
+          "sign_test_p_value_against_quantized_full": 0.8388197422027588,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 0.39999999999999925,
+          "success_percentage": 97.4,
+          "successes": 487,
+          "suite": "libero_goal",
+          "wins_against_cosine_reference": 13,
+          "wins_against_quantized_full": 13
+        }
+      ],
+      "seed": 7,
+      "smallest_passing_bits": {
+        "binning": 224,
+        "cosine_rows": 112,
+        "waypoints": 448
+      }
+    },
+    "libero_spatial": {
+      "points": [
+        {
+          "all_official_states": true,
+          "arm": "freq_1",
+          "coefficient_bits_per_call": 56,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 9,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.1796875,
+          "sign_test_p_value_against_quantized_full": 0.14599609375,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 97.8,
+          "successes": 489,
+          "suite": "libero_spatial",
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_2",
+          "coefficient_bits_per_call": 112,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 4,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.015625,
+          "sign_test_p_value_against_quantized_full": 1.0,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 98.8,
+          "successes": 494,
+          "suite": "libero_spatial",
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "freq_4",
+          "coefficient_bits_per_call": 224,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "losses_against_quantized_full": 4,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.03125,
+          "sign_test_p_value_against_quantized_full": 0.375,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 98.4,
+          "successes": 492,
+          "suite": "libero_spatial",
+          "wins_against_quantized_full": 1
+        },
+        {
+          "all_official_states": true,
+          "arm": "quantized_full",
+          "coefficient_bits_per_call": 448,
+          "episodes": 500,
+          "family": "cosine_rows",
+          "passes_registered_test": true,
+          "states_per_task": [
+            50
+          ],
+          "success_percentage": 99.0,
+          "successes": 495,
+          "suite": "libero_spatial"
+        },
+        {
+          "all_official_states": false,
+          "arm": "time_samples_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "waypoints",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 64,
+          "losses_against_quantized_full": 66,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 100.0,
+          "sign_test_p_value_against_cosine_reference": 5.99563801384484e-17,
+          "sign_test_p_value_against_quantized_full": 2.710505431213761e-20,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -62.0,
+          "success_percentage": 34.0,
+          "successes": 34,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 2,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": true,
+          "arm": "time_samples_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 500,
+          "family": "waypoints",
+          "losses_against_cosine_reference": 14,
+          "losses_against_quantized_full": 13,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.5,
+          "sign_test_p_value_against_cosine_reference": 0.11531829833984375,
+          "sign_test_p_value_against_quantized_full": 0.049041748046875,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -1.6000000000000003,
+          "success_percentage": 97.2,
+          "successes": 486,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 6,
+          "wins_against_quantized_full": 4
+        },
+        {
+          "all_official_states": true,
+          "arm": "time_samples_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "waypoints",
+          "losses_against_cosine_reference": 11,
+          "losses_against_quantized_full": 11,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.4140625,
+          "sign_test_p_value_against_cosine_reference": 0.332305908203125,
+          "sign_test_p_value_against_quantized_full": 0.057373046875,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -0.9999999999999998,
+          "success_percentage": 97.4,
+          "successes": 487,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 6,
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_1",
+          "coefficient_bits_per_call": 56,
+          "cosine_reference": "freq_1",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 60,
+          "losses_against_quantized_full": 64,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 100.0,
+          "sign_test_p_value_against_cosine_reference": 1.734723475976807e-18,
+          "sign_test_p_value_against_quantized_full": 1.0842021724855044e-19,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -60.0,
+          "success_percentage": 36.0,
+          "successes": 36,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 0,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": false,
+          "arm": "uniform_2",
+          "coefficient_bits_per_call": 112,
+          "cosine_reference": "freq_2",
+          "episodes": 100,
+          "extends": false,
+          "family": "binning",
+          "loses_success_on_pilot": true,
+          "losses_against_cosine_reference": 12,
+          "losses_against_quantized_full": 12,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 100.0,
+          "sign_test_p_value_against_cosine_reference": 0.012939453125,
+          "sign_test_p_value_against_quantized_full": 0.00048828125,
+          "states_per_task": [
+            10
+          ],
+          "success_delta_points_against_cosine_reference": -10.0,
+          "success_percentage": 88.0,
+          "successes": 88,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 2,
+          "wins_against_quantized_full": 0
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_3",
+          "coefficient_bits_per_call": 168,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 9,
+          "losses_against_quantized_full": 9,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.19921875,
+          "sign_test_p_value_against_cosine_reference": 0.60723876953125,
+          "sign_test_p_value_against_quantized_full": 0.14599609375,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": -0.6000000000000005,
+          "success_percentage": 97.8,
+          "successes": 489,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 6,
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_4",
+          "coefficient_bits_per_call": 224,
+          "cosine_reference": "freq_4",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 6,
+          "losses_against_quantized_full": 6,
+          "passes_registered_test": false,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.07421875,
+          "sign_test_p_value_against_cosine_reference": 1.0,
+          "sign_test_p_value_against_quantized_full": 0.5078125,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 1.0658141036401502e-15,
+          "success_percentage": 98.4,
+          "successes": 492,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 6,
+          "wins_against_quantized_full": 3
+        },
+        {
+          "all_official_states": true,
+          "arm": "uniform_8",
+          "coefficient_bits_per_call": 448,
+          "cosine_reference": "quantized_full",
+          "episodes": 500,
+          "family": "binning",
+          "losses_against_cosine_reference": 2,
+          "losses_against_quantized_full": 2,
+          "passes_registered_test": true,
+          "quantized_full_success_percentage_same_states": 99.0,
+          "registered_non_inferiority_p_value": 0.001953125,
+          "sign_test_p_value_against_cosine_reference": 1.0,
+          "sign_test_p_value_against_quantized_full": 1.0,
+          "states_per_task": [
+            50
+          ],
+          "success_delta_points_against_cosine_reference": 0.0,
+          "success_percentage": 99.0,
+          "successes": 495,
+          "suite": "libero_spatial",
+          "wins_against_cosine_reference": 2,
+          "wins_against_quantized_full": 2
+        }
+      ],
+      "seed": 7,
+      "smallest_passing_bits": {
+        "binning": 448,
+        "cosine_rows": 112,
+        "waypoints": 448
+      }
+    }
+  }
+}

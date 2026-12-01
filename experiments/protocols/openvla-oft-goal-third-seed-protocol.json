@@ -1,0 +1,29 @@
+{
+  "schema": "dsat-openvla-oft-protocol-v1",
+  "frozen_date_utc": "2026-11-08",
+  "registered_before_any_result": true,
+  "follows": "openvla-oft-every-chunk-extensions-protocol.json (study goal_second_seed)",
+  "relation": "replicates",
+  "question": "Do two rows, and four rows, keep LIBERO-Goal success over three evaluation seeds, pooled with the reported seed-7 run?",
+  "policy": "the released OpenVLA-OFT Goal checkpoint at revision c2d0f9fbbd82674683b397ff923168a12f6a307b, the paper's runner run_libero_task_shard.py on the H200 runtime of the second-seed and equal-bit runs",
+  "protocol": {
+    "suite": "libero_goal",
+    "seed": 9,
+    "environment_seed": 9,
+    "tasks": 10,
+    "initial_states_per_task": 50,
+    "arms": {
+      "freq8": "the quantized full code",
+      "freq2": "two rows",
+      "freq4": "four rows"
+    },
+    "episodes": 1500,
+    "launcher": "run_openvla_oft_jobs.sh goal-third-seed"
+  },
+  "decision_rule": {
+    "registered_test": "one-sided exact sign-flip test against the quantized full code, 2-point tolerance, level 0.025, over task-seed units",
+    "primary": "two rows keep Goal success if they pass the registered test pooled over the 30 task-seed units of the reported seed-7 run (openvla-oft-frequency-truncation-v1.json), seed 8 and seed 9; four rows are judged by the same pooled test",
+    "reported": "seed 9 alone for both arms; the same 30-unit test with the rebuilt H200 seed-7 run in place of the reported one; wins and losses against the quantized full code"
+  },
+  "cost": "1,500 episodes, about 25 shard-hours on GPUs 3-6"
+}

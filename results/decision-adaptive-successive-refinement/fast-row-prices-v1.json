@@ -1,0 +1,484 @@
+{
+ "analysis_execution": {
+  "command": [
+   "redacted",
+   "experiments/decision-adaptive-successive-refinement/analyze_fast_row_prices.py",
+   "--analysis-commit",
+   "229d10014cfade30f88fff8fc476cd127d126598"
+  ],
+  "elapsed_seconds": 20.9140647079912,
+  "experiment_id": "dsat-fast-row-prices-v1",
+  "finished_at_utc": "2026-09-23T19:56:58.352949+00:00",
+  "git_commit": "229d10014cfade30f88fff8fc476cd127d126598",
+  "numpy_version": "2.5.1",
+  "provider": "local-cpu",
+  "python_version": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+  "script_sha256": "85721a87f0e0e7229e070c229015c664c8ff9507d8d30468cb5e753526664d1a",
+  "started_at_utc": "2026-09-23T19:56:37.438584+00:00",
+  "transformers_version": "5.17.0"
+ },
+ "fast_bits_per_token": 11.0,
+ "fast_code_definitions": {
+  "leb128_bits": "eight bits per LEB128 byte of each BPE id",
+  "prefix": "BPE of the first k quantized DCT rows serialized in FAST order",
+  "zero_tail": "BPE of the full quantized DCT array with rows k and beyond set to zero"
+ },
+ "fast_settings": {
+  "bpe_byte_fallback": false,
+  "bpe_dropout": null,
+  "bpe_merges": 1792,
+  "bpe_model_type": "BPE",
+  "bpe_vocab_entries": 2048,
+  "coefficient_serialization": "row-major [time, action_dim]",
+  "dct": "scipy.fft.dct type II, norm=ortho, along time",
+  "min_token": -354,
+  "normalizer": null,
+  "pre_tokenizer": {
+   "add_prefix_space": false,
+   "trim_offsets": true,
+   "type": "ByteLevel",
+   "use_regex": true
+  },
+  "processor_class": "UniversalActionProcessor",
+  "repository": "physical-intelligence/fast",
+  "revision": "ec4d7aa71691cac0b8bed6942be45684db2110f4",
+  "scale": 10,
+  "vocab_size": 2048
+ },
+ "repository_code": {
+  "owner": "progressive_fast.encode_progressive_spectral",
+  "reconstruction": "inverse DCT of quantized rows below k",
+  "relative_reconstruction_error": "||reconstruction - chunk||_F / ||chunk||_F",
+  "scale": 10.0
+ },
+ "row_depths": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "schema": "dsat-fast-row-prices-v1",
+ "sources": [
+  {
+   "action_dim": 7,
+   "break_even": {
+    "fast_bits_per_row": 12.67578125,
+    "full_rows": 8,
+    "repository_bits_per_row": 166.0
+   },
+   "by_rows": {
+    "1": {
+     "dct_energy_share": 0.9938561479832696,
+     "dct_klt_subspace_overlap": 0.9990740573903746,
+     "fast_prefix_bits_per_row": 51.046875,
+     "fast_prefix_mean_bits": 51.046875,
+     "fast_prefix_mean_leb128_bits": 74.25,
+     "fast_prefix_mean_tokens": 4.640625,
+     "fast_zero_tail_mean_bits": 73.046875,
+     "fast_zero_tail_mean_leb128_bits": 106.25,
+     "fast_zero_tail_mean_tokens": 6.640625,
+     "klt_energy_share": 0.9947738165783503,
+     "klt_minus_dct_share": 0.0009176685950806895,
+     "relative_reconstruction_error_max": 0.13875548192571438,
+     "relative_reconstruction_error_mean": 0.07865202712126582,
+     "repository_bits_per_row": 560.0,
+     "repository_mean_bits": 560.0
+    },
+    "2": {
+     "dct_energy_share": 0.998784939395149,
+     "dct_klt_subspace_overlap": 0.9900546431251012,
+     "fast_prefix_bits_per_row": 39.7890625,
+     "fast_prefix_mean_bits": 79.578125,
+     "fast_prefix_mean_leb128_bits": 115.75,
+     "fast_prefix_mean_tokens": 7.234375,
+     "fast_zero_tail_mean_bits": 89.71875,
+     "fast_zero_tail_mean_leb128_bits": 130.5,
+     "fast_zero_tail_mean_tokens": 8.15625,
+     "klt_energy_share": 0.9991007116862826,
+     "klt_minus_dct_share": 0.00031577229113355365,
+     "relative_reconstruction_error_max": 0.06106628916322326,
+     "relative_reconstruction_error_mean": 0.04395989135277271,
+     "repository_bits_per_row": 360.0,
+     "repository_mean_bits": 720.0
+    },
+    "4": {
+     "dct_energy_share": 0.9996919666271513,
+     "dct_klt_subspace_overlap": 0.9171907303606437,
+     "fast_prefix_bits_per_row": 22.6015625,
+     "fast_prefix_mean_bits": 90.40625,
+     "fast_prefix_mean_leb128_bits": 131.5,
+     "fast_prefix_mean_tokens": 8.21875,
+     "fast_zero_tail_mean_bits": 101.578125,
+     "fast_zero_tail_mean_leb128_bits": 147.75,
+     "fast_zero_tail_mean_tokens": 9.234375,
+     "klt_energy_share": 0.9997829305633753,
+     "klt_minus_dct_share": 9.096393622398669e-05,
+     "relative_reconstruction_error_max": 0.04674068071411664,
+     "relative_reconstruction_error_mean": 0.037655847281449245,
+     "repository_bits_per_row": 238.0,
+     "repository_mean_bits": 952.0
+    },
+    "8": {
+     "dct_energy_share": 0.9999999999999998,
+     "dct_klt_subspace_overlap": 1.0000000000000002,
+     "fast_prefix_bits_per_row": 12.67578125,
+     "fast_prefix_mean_bits": 101.40625,
+     "fast_prefix_mean_leb128_bits": 147.5,
+     "fast_prefix_mean_tokens": 9.21875,
+     "fast_zero_tail_mean_bits": 101.40625,
+     "fast_zero_tail_mean_leb128_bits": 147.5,
+     "fast_zero_tail_mean_tokens": 9.21875,
+     "klt_energy_share": 0.9999999999999999,
+     "klt_minus_dct_share": 1.1102230246251565e-16,
+     "relative_reconstruction_error_max": 0.04674068071411664,
+     "relative_reconstruction_error_mean": 0.0374218446036224,
+     "repository_bits_per_row": 166.0,
+     "repository_mean_bits": 1328.0
+    }
+   },
+   "chunk_files": [
+    "results/spectral-depth-s4-v1/lara-root00.json",
+    "results/spectral-depth-s4-v1/lara-root01.json",
+    "results/spectral-depth-s4-v1/lara-root02.json",
+    "results/spectral-depth-s4-v1/lara-root03.json",
+    "results/spectral-depth-s4-v1/lara-root04.json",
+    "results/spectral-depth-s4-v1/lara-root05.json",
+    "results/spectral-depth-s4-v1/lara-root06.json",
+    "results/spectral-depth-s4-v1/lara-root07.json",
+    "results/spectral-depth-s4-v1/lara-root08.json",
+    "results/spectral-depth-s4-v1/lara-root09.json",
+    "results/spectral-depth-s4-v1/lara-root10.json",
+    "results/spectral-depth-s4-v1/lara-root11.json",
+    "results/spectral-depth-s4-v1/lara-root12.json",
+    "results/spectral-depth-s4-v1/lara-root13.json",
+    "results/spectral-depth-s4-v1/lara-root14.json",
+    "results/spectral-depth-s4-v1/lara-root15.json"
+   ],
+   "constant_dimensions": [
+    6
+   ],
+   "energy_ordering": {
+    "dct_row_energy_share": [
+     0.9938561479832696,
+     0.004928791411879452,
+     0.0007414985226379996,
+     0.0001655287093643854,
+     0.0001220244600653717,
+     6.923339621158289e-05,
+     5.78000796534336e-05,
+     5.897543691793218e-05
+    ],
+    "dct_rows_with_energy_above_previous_row": [
+     7
+    ],
+    "energy": "uncentered second moment over every chunk and action dimension",
+    "klt_eigenvalue_share": [
+     0.9947738165783503,
+     0.004326895107932365,
+     0.0005948084716196815,
+     8.741040547297093e-05,
+     6.241613870189957e-05,
+     5.938332075070924e-05,
+     5.322535317938898e-05,
+     4.2044623992683675e-05
+    ]
+   },
+   "energy_ordering_varying_dimensions": {
+    "by_rows": {
+     "1": {
+      "dct_energy_share": 0.9844879182818705,
+      "dct_klt_subspace_overlap": 0.9939894411443962,
+      "klt_energy_share": 0.9904060718192651,
+      "klt_minus_dct_share": 0.005918153537394555
+     },
+     "2": {
+      "dct_energy_share": 0.9969321983433846,
+      "dct_klt_subspace_overlap": 0.9918143068819512,
+      "klt_energy_share": 0.9985664321332848,
+      "klt_minus_dct_share": 0.0016342337899001302
+     },
+     "4": {
+      "dct_energy_share": 0.9992222731214028,
+      "dct_klt_subspace_overlap": 0.9047397597755807,
+      "klt_energy_share": 0.9994541240304946,
+      "klt_minus_dct_share": 0.00023185090909183526
+     },
+     "8": {
+      "dct_energy_share": 0.9999999999999998,
+      "dct_klt_subspace_overlap": 1.0000000000000007,
+      "klt_energy_share": 0.9999999999999998,
+      "klt_minus_dct_share": 0.0
+     }
+    },
+    "dct_row_energy_share": [
+     0.9844879182818705,
+     0.012444280061514032,
+     0.0018721456255312624,
+     0.00041792915248687603,
+     0.0003080890280218781,
+     0.00017480142697663307,
+     0.0001459344327397434,
+     0.00014890199085886005
+    ],
+    "dct_rows_with_energy_above_previous_row": [
+     7
+    ],
+    "energy": "uncentered second moment over every chunk and action dimension",
+    "klt_eigenvalue_share": [
+     0.9904060718192651,
+     0.00816036031401966,
+     0.0006910541026639399,
+     0.00019663779454586126,
+     0.00015709333702474925,
+     0.0001498922248024437,
+     0.00013433590115542604,
+     0.00010455450652256818
+    ]
+   },
+   "fast_quantization_matches_repository_chunks": 64,
+   "horizon": 8,
+   "lag_one_autocorrelation_per_dimension": {
+    "pooled_mean_removed": [
+     0.8711202581396363,
+     0.8864311627813468,
+     0.8416489260591109,
+     0.8218117175013514,
+     0.8603878459942707,
+     0.862307031743234,
+     null
+    ],
+    "within_chunk_demeaned": [
+     0.4664419661241428,
+     0.5645352113083297,
+     0.5477545608835541,
+     0.4341373586645934,
+     0.5178579024506156,
+     0.43559045793395185,
+     null
+    ]
+   },
+   "source": "LaRA",
+   "unique_chunks": 64
+  },
+  {
+   "action_dim": 7,
+   "break_even": {
+    "fast_bits_per_row": 11.790625,
+    "full_rows": 10,
+    "repository_bits_per_row": 156.0
+   },
+   "by_rows": {
+    "1": {
+     "dct_energy_share": 0.9874711166491367,
+     "dct_klt_subspace_overlap": 0.997961923627356,
+     "fast_prefix_bits_per_row": 52.421875,
+     "fast_prefix_mean_bits": 52.421875,
+     "fast_prefix_mean_leb128_bits": 76.25,
+     "fast_prefix_mean_tokens": 4.765625,
+     "fast_zero_tail_mean_bits": 74.421875,
+     "fast_zero_tail_mean_leb128_bits": 108.25,
+     "fast_zero_tail_mean_tokens": 6.765625,
+     "klt_energy_share": 0.9894720688265206,
+     "klt_minus_dct_share": 0.002000952177383941,
+     "relative_reconstruction_error_max": 0.17059887854354255,
+     "relative_reconstruction_error_mean": 0.11032404431226568,
+     "repository_bits_per_row": 560.0,
+     "repository_mean_bits": 560.0
+    },
+    "10": {
+     "dct_energy_share": 1.0000000000000004,
+     "dct_klt_subspace_overlap": 1.0000000000000002,
+     "fast_prefix_bits_per_row": 11.790625,
+     "fast_prefix_mean_bits": 117.90625,
+     "fast_prefix_mean_leb128_bits": 171.5,
+     "fast_prefix_mean_tokens": 10.71875,
+     "fast_zero_tail_mean_bits": 117.90625,
+     "fast_zero_tail_mean_leb128_bits": 171.5,
+     "fast_zero_tail_mean_tokens": 10.71875,
+     "klt_energy_share": 1.0,
+     "klt_minus_dct_share": -4.440892098500626e-16,
+     "relative_reconstruction_error_max": 0.041211759487106654,
+     "relative_reconstruction_error_mean": 0.0331285783703406,
+     "repository_bits_per_row": 156.0,
+     "repository_mean_bits": 1560.0
+    },
+    "2": {
+     "dct_energy_share": 0.9972727723565197,
+     "dct_klt_subspace_overlap": 0.9735793272321073,
+     "fast_prefix_bits_per_row": 42.8828125,
+     "fast_prefix_mean_bits": 85.765625,
+     "fast_prefix_mean_leb128_bits": 124.75,
+     "fast_prefix_mean_tokens": 7.796875,
+     "fast_zero_tail_mean_bits": 95.046875,
+     "fast_zero_tail_mean_leb128_bits": 138.25,
+     "fast_zero_tail_mean_tokens": 8.640625,
+     "klt_energy_share": 0.9983604309313069,
+     "klt_minus_dct_share": 0.0010876585747872092,
+     "relative_reconstruction_error_max": 0.09968103995608027,
+     "relative_reconstruction_error_mean": 0.05590429487812083,
+     "repository_bits_per_row": 360.0,
+     "repository_mean_bits": 720.0
+    },
+    "4": {
+     "dct_energy_share": 0.9998236170912743,
+     "dct_klt_subspace_overlap": 0.9787368987054674,
+     "fast_prefix_bits_per_row": 27.5,
+     "fast_prefix_mean_bits": 110.0,
+     "fast_prefix_mean_leb128_bits": 160.0,
+     "fast_prefix_mean_tokens": 10.0,
+     "fast_zero_tail_mean_bits": 116.53125,
+     "fast_zero_tail_mean_leb128_bits": 169.5,
+     "fast_zero_tail_mean_tokens": 10.59375,
+     "klt_energy_share": 0.9999495941866218,
+     "klt_minus_dct_share": 0.0001259770953474515,
+     "relative_reconstruction_error_max": 0.04134955300468548,
+     "relative_reconstruction_error_mean": 0.033291836341990746,
+     "repository_bits_per_row": 238.0,
+     "repository_mean_bits": 952.0
+    },
+    "8": {
+     "dct_energy_share": 0.9999931919693551,
+     "dct_klt_subspace_overlap": 0.9610102149479357,
+     "fast_prefix_bits_per_row": 14.759765625,
+     "fast_prefix_mean_bits": 118.078125,
+     "fast_prefix_mean_leb128_bits": 171.75,
+     "fast_prefix_mean_tokens": 10.734375,
+     "fast_zero_tail_mean_bits": 117.90625,
+     "fast_zero_tail_mean_leb128_bits": 171.5,
+     "fast_zero_tail_mean_tokens": 10.71875,
+     "klt_energy_share": 0.9999965620216396,
+     "klt_minus_dct_share": 3.3700522844570813e-06,
+     "relative_reconstruction_error_max": 0.041211759487106654,
+     "relative_reconstruction_error_mean": 0.0331285783703406,
+     "repository_bits_per_row": 166.0,
+     "repository_mean_bits": 1328.0
+    }
+   },
+   "chunk_files": [
+    "results/spectral-depth-s4-v1/flexpi-identity.json"
+   ],
+   "constant_dimensions": [
+    6
+   ],
+   "energy_ordering": {
+    "dct_row_energy_share": [
+     0.9874711166491367,
+     0.009801655707382981,
+     0.0021381405585663973,
+     0.000412704176188117,
+     0.00011332567643746112,
+     2.9680499129103192e-05,
+     1.8962304898198854e-05,
+     7.606397615901324e-06,
+     4.572794260877369e-06,
+     2.235236384400699e-06
+    ],
+    "dct_rows_with_energy_above_previous_row": [],
+    "energy": "uncentered second moment over every chunk and action dimension",
+    "klt_eigenvalue_share": [
+     0.9894720688265206,
+     0.008888362104786333,
+     0.0014626002501595418,
+     0.00012656300515526483,
+     2.9552087339810596e-05,
+     1.024311792878579e-05,
+     3.843884291625718e-06,
+     3.328745457549138e-06,
+     2.1497700941214225e-06,
+     1.288208266423251e-06
+    ]
+   },
+   "energy_ordering_varying_dimensions": {
+    "by_rows": {
+     "1": {
+      "dct_energy_share": 0.9684532345107632,
+      "dct_klt_subspace_overlap": 0.9866104262003877,
+      "klt_energy_share": 0.9814407829840353,
+      "klt_minus_dct_share": 0.012987548473272104
+     },
+     "10": {
+      "dct_energy_share": 1.0000000000000002,
+      "dct_klt_subspace_overlap": 0.9999999999999997,
+      "klt_energy_share": 1.0000000000000002,
+      "klt_minus_dct_share": 0.0
+     },
+     "2": {
+      "dct_energy_share": 0.9931330503688732,
+      "dct_klt_subspace_overlap": 0.989780207470386,
+      "klt_energy_share": 0.9977549388988654,
+      "klt_minus_dct_share": 0.004621888529992124
+     },
+     "4": {
+      "dct_energy_share": 0.99955588139006,
+      "dct_klt_subspace_overlap": 0.9832834044808614,
+      "klt_energy_share": 0.9998800499879764,
+      "klt_minus_dct_share": 0.00032416859791639663
+     },
+     "8": {
+      "dct_energy_share": 0.9999828579020019,
+      "dct_klt_subspace_overlap": 0.9627210189359502,
+      "klt_energy_share": 0.9999914327521492,
+      "klt_minus_dct_share": 8.57485014726933e-06
+     }
+    },
+    "dct_row_energy_share": [
+     0.9684532345107632,
+     0.02467981585811016,
+     0.00538367362000156,
+     0.001039157401185159,
+     0.0002853453447018767,
+     7.473321599444794e-05,
+     4.774562656596711e-05,
+     1.915232467945304e-05,
+     1.151394455025279e-05,
+     5.6281534480755785e-06
+    ],
+    "dct_rows_with_energy_above_previous_row": [],
+    "energy": "uncentered second moment over every chunk and action dimension",
+    "klt_eigenvalue_share": [
+     0.9814407829840353,
+     0.016314155914830087,
+     0.0018078046168283203,
+     0.0003173064722826699,
+     6.862526445637869e-05,
+     2.4768913685369487e-05,
+     9.609149992072216e-06,
+     8.3794360389272e-06,
+     5.3244613346463574e-06,
+     3.2427865162806846e-06
+    ]
+   },
+   "fast_quantization_matches_repository_chunks": 64,
+   "horizon": 10,
+   "lag_one_autocorrelation_per_dimension": {
+    "pooled_mean_removed": [
+     0.8967630718652392,
+     0.9102557541501921,
+     0.8776315596423482,
+     0.9067084175568438,
+     0.8815086982255244,
+     0.8938409066404484,
+     null
+    ],
+    "within_chunk_demeaned": [
+     0.6092909626973849,
+     0.6507320182142983,
+     0.6753289778562898,
+     0.6981717698998844,
+     0.6487980932367383,
+     0.7116184635422683,
+     null
+    ]
+   },
+   "source": "Flex-pi",
+   "unique_chunks": 64
+  }
+ ],
+ "unavailable_sources": {
+  "OpenVLA-OFT official scale": {
+   "chunk_carriers": [],
+   "searched": "results/decision-adaptive-successive-refinement/official-scale-openvla-oft-shards-20260922",
+   "status": "shards hold episode outcomes without action chunks"
+  }
+ }
+}

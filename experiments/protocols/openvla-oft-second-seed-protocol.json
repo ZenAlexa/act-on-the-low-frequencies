@@ -1,0 +1,31 @@
+{
+  "schema": "dsat-openvla-oft-second-seed-protocol-v1",
+  "frozen_date_utc": "2026-11-06",
+  "registered_before_any_result": true,
+  "question": "Do the Spatial and LIBERO-10 non-inferiority results of the every-chunk table hold under a second seed of the official OpenVLA-OFT evaluation?",
+  "seed_semantics": "The official runner seeds torch, numpy and random with --seed and fixes the LIBERO environment seed at 0, and the released LIBERO heads are deterministic L1 regressors, so the evaluation seed alone leaves the rollouts unchanged. This protocol sets both the evaluation seed and the environment seed to 8 (scripts/run_libero_task_shard.py --seed 8 --environment-seed 8); the upstream runner notes that the environment seed moves object positions under a fixed initial state.",
+  "policy": "OpenVLA-OFT official LIBERO checkpoints: Spatial moojink/openvla-7b-oft-finetuned-libero-spatial at 6d0231af0e48c5985f1ff86908f4674b84bc049b, LIBERO-10 moojink/openvla-7b-oft-finetuned-libero-10 at 95220f9a3421a7ff12d4218e73d09ade830fa9a3; OpenVLA-OFT source e4287e94541f459edc4feabc4e181f537cd569a8 and LIBERO 8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "protocol": {
+    "suites": ["libero_spatial", "libero_10"],
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms"
+  },
+  "arms": {
+    "quantized_full": "every chunk through the temporal DCT codec at scale 10, all eight rows, 1,328 bits per call (--frequency-rows 8)",
+    "freq_2": "the lowest two rows, 720 bits per call (--frequency-rows 2)",
+    "freq_4": "the lowest four rows, 952 bits per call (--frequency-rows 4)"
+  },
+  "new_runs": ["quantized_full", "freq_2", "freq_4"],
+  "runtime": "an H200 server, the OpenVLA-OFT runtime of setup_openvla_oft_runtime.sh rebuilt under $ROOT",
+  "test": "the registered task-level one-sided exact sign-flip test at tolerance 2 points and level 0.025, each prefix against quantized_full within the seed, as in Appendix C",
+  "decision_rule": {
+    "spatial_replicates": "freq_2 and freq_4 both pass the test against quantized_full on Spatial at seed 8",
+    "libero10_replicates": "freq_4 passes the test against quantized_full on LIBERO-10 at seed 8; freq_2 is reported with its paired counts and the registered two-point switch rule",
+    "pooled": "for each suite and prefix, the two seeds pooled as 20 task-seed units under the same sign-flip test, reported in every case",
+    "otherwise": "a prefix that fails at seed 8 is reported as failing at that seed, with its paired wins and losses, and the claim of the paper is scoped to the seed at which it holds"
+  },
+  "reporting": "Every completed episode is reported. A failed or missing shard is reported as missing and the decision rule is applied to complete suites only.",
+  "analysis_owner": "wrap_openvla_oft_runs.py and analyze_openvla_oft_official_scale.py"
+}

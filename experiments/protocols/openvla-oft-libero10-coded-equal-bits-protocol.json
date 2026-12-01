@@ -1,0 +1,17 @@
+{
+  "schema": "dsat-openvla-oft-libero10-coded-equal-bits-protocol-v1",
+  "frozen_date_utc": "2026-11-07",
+  "registered_before_any_result": true,
+  "question": "On LIBERO-10, where 4-bit binning at the four-row coefficient payload keeps success and costs 192 coded bits per call against 106 for four cosine rows, does binning keep success at the coded size of four cosine rows?",
+  "policy": "OpenVLA-OFT LIBERO-10 checkpoint at revision 95220f9a3421a7ff12d4218e73d09ade830fa9a3, the H200 runtime of openvla-oft-second-seed-protocol.json",
+  "runtime": "an H200 server, $ROOT, run_openvla_oft_jobs.sh libero10-coded-equal-bits",
+  "arm": "uniform_2: OpenVLA-style uniform bins at 2 bits per value over the checkpoint's [q01, q99] range, 8 steps x 7 axes x 2 bits = 112 raw bits per call (--uniform-bits 2), evaluation and environment seed 8",
+  "pairing": "the seed-8 quantized_full and freq_4 shards of openvla-oft-second-seed-protocol.json, by task, official initial state and seed",
+  "schedule": "official initial states 0-9 of every task (100 episodes); the arm extends to all 50 states only if it comes within 5 points of freq_4 on the same 100 pairs",
+  "decision_rule": {
+    "binning_keeps_success": "uniform_2 is within 5 points of freq_4 on the pilot pairs and, extended to all 50 states, passes the registered test against quantized_full",
+    "binning_loses": "uniform_2 falls at least 5 points below freq_4 on the pilot pairs with an exact two-sided paired sign test P <= 0.05",
+    "coded_size": "the bin indices of every call are priced with analyze_general_purpose_coders.py --binned-shard, the smaller of the packed and one-byte-per-value forms under the general-purpose coders, against 106 bits for four cosine rows"
+  },
+  "cost": "100 episodes at about 60 s on shared H200 GPUs, about 2 GPU-hours"
+}

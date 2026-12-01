@@ -1,0 +1,1061 @@
+{
+  "elapsed_seconds": 2675.9532823599875,
+  "experiment_id": "decision-sufficient-action-tokens/libero10-depth-panel-e3",
+  "finished_at_utc": "2026-09-23T14:45:40.277887Z",
+  "mode": "continuations",
+  "protocol": {
+    "num_inference_steps": 1,
+    "panel_schema": "dsat-libero10-depth-panel-v1",
+    "root_count": 1,
+    "sample_start": 16,
+    "sample_stop": 24
+  },
+  "protocol_commit": "191b27514f0d2b10d826b6da1493105d6c215c16",
+  "results": {
+    "physical_branch_rollouts": 64,
+    "root_count": 1,
+    "root_records": [
+      {
+        "benchmark": "libero",
+        "candidates": [
+          {
+            "candidate_binding_sha256": "0bf76b0f09b42233983d088be2578ecce29e5085ccf4d9946d9be9a61babbb67",
+            "candidate_index": 0,
+            "full": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 1328,
+              "executable_action_sha256": "0fa07a0f1ee7d3957be7af850afb1a9ee2571433b2df8cacef357395c4073b6c",
+              "frequencies_paid": 8,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 33.93440669775009,
+                  "endpoint_state_sha256": "ccef611fb6fbe3c2381f5e5f61e254f17f61306e45bd31e5466c4e0eefe49da8",
+                  "executed_steps": 237,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004557692307692308,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 34.444101966917515,
+                  "endpoint_state_sha256": "b9c5d5a13d4beab945d635f0bc3770e9007b9ae9e38dfe2631c126c47fcd2af3",
+                  "executed_steps": 240,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004615384615384615,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 34.54295267164707,
+                  "endpoint_state_sha256": "7bb837d38943209f80c8e8699f5a062f6c636684b0a6b839a83fcb0b74357878",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 37.121364787220955,
+                  "endpoint_state_sha256": "f14f29dac00bed8313462d2774febaec7023ad99abb6c484ef32a5599d7a1d8e",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 33.25849702581763,
+                  "endpoint_state_sha256": "8cad191c4b25e53c7f1f7a6a4ab38de9d05268ef35270b7bd861c428d178f7cf",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 34.36007555574179,
+                  "endpoint_state_sha256": "40c35ed8b6021f483ea013e352106f8b3f7bc9446c7841382093890ae3dc184f",
+                  "executed_steps": 244,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004692307692307692,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 37.30155662819743,
+                  "endpoint_state_sha256": "7a3d72753d51a751aa76e98aa089752d8538b0c9ffebf1dfcab83b9c2720deb6",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.203178867697716,
+                  "endpoint_state_sha256": "ff08853495412d2ece1d9562e11c725bed3220a99869b74058880ea02e423cb4",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.0,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.0,
+              "revealed_frequencies": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "source_level": 4
+            },
+            "prefix": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 720,
+              "executable_action_sha256": "f9eedb7e2cd2e8e9d6d31e950498e031f5b37de9cf201a925a79c0766cf52114",
+              "frequencies_paid": 2,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 35.870604149997234,
+                  "endpoint_state_sha256": "c081c066ecc6814131c275a4a4a4bf5053a275ea4af8f12e114ce77ce21f54ba",
+                  "executed_steps": 244,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004692307692307692,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 34.40980238467455,
+                  "endpoint_state_sha256": "16a4007229b45373c6d3d9605285cc86bf8ac9768f95f24e7ae51f4478883cbe",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 34.07426239922643,
+                  "endpoint_state_sha256": "1970ccf101a75ff803356a73736790c5808aa7070c4d5728cb0d59b99f48bc9a",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 35.064786460250616,
+                  "endpoint_state_sha256": "14eb888553f77fb02407c3bd4ddbcf3b1d4eb6f81a958cbada79f18894579d1a",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 35.1146578900516,
+                  "endpoint_state_sha256": "ffea977c889cae39a5e15a844afd61f713ab6310b867a8a8bccde45bcc7ca864",
+                  "executed_steps": 249,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004788461538461539,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 34.422851767390966,
+                  "endpoint_state_sha256": "bf984bfdae08a023116c590e5434d16f28203dddb8273299dd57105a508c9192",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 34.69008134305477,
+                  "endpoint_state_sha256": "c239be5beef0108f8d1435c57409a2bd7233733b38acf606472ee4f033bc21d2",
+                  "executed_steps": 243,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004673076923076923,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.94412222504616,
+                  "endpoint_state_sha256": "9d667f01e4092ac02e33fba75a42a7cc112f6a3de41b8f164a63bb2b9bd8d91f",
+                  "executed_steps": 241,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004634615384615385,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.17320508075688779,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.17320508075688779,
+              "revealed_frequencies": [
+                0,
+                1
+              ],
+              "source_level": 2
+            },
+            "quantized_coefficients_sha256": "4bc1803ad77e2e6e03ce8d2f3f15ec80ef90dd52f87601969c1954b23de39200",
+            "raw_action_sha256": "81da0f1c03e577b33f1c7992f6258980616377983f579026a5f19aa09965659e"
+          },
+          {
+            "candidate_binding_sha256": "5a27725793d062533c783c70e7ea3ffd4d1e704ca8dfe4ec00ea65d1401ad436",
+            "candidate_index": 1,
+            "full": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 1328,
+              "executable_action_sha256": "ebf716396f76fee4d5d2b1f484cdf5debe53491fa01a54bfd12484e60958deca",
+              "frequencies_paid": 8,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 37.26847594603896,
+                  "endpoint_state_sha256": "6b44af870c11d392b7bb69c7f340a21282ba6a1abfc4eacda4dfe4122a3f8a38",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 34.83120623603463,
+                  "endpoint_state_sha256": "ffa4998e3107c94be9c1f0cc20128816d856507fd9afb7fa1522d9c113904a52",
+                  "executed_steps": 237,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004557692307692308,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 34.258973732590675,
+                  "endpoint_state_sha256": "6fbe3263e1f7f05e89739d0eb9ab34e365ccb808072e6401a9571a5f053990bd",
+                  "executed_steps": 247,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004750000000000001,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 39.00384410470724,
+                  "endpoint_state_sha256": "b64e8b77a104df65459f21e9f8e83edbc7ca0ad1889d6b6692de1dd3bf71390f",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 36.03903095051646,
+                  "endpoint_state_sha256": "fc9e95a15e52f67390f21f6bed4ae3c1df42fd74b9caaf57035619b3845a5cc3",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 35.569645661860704,
+                  "endpoint_state_sha256": "e6414b86d6f32a396326b6de517be6f95329aa817dd33ea6c5de0e38ffd569bd",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 35.06277088820934,
+                  "endpoint_state_sha256": "a687366bfd9c593eb4497300f69d915075ef0eadba8cba198051aeb4a282d8c7",
+                  "executed_steps": 249,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004788461538461539,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.92540115490556,
+                  "endpoint_state_sha256": "ef90b4464ad31ae25244ee126f74db58913af0cd1266b3d917c68086cbe9417a",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.0,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.0,
+              "revealed_frequencies": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "source_level": 4
+            },
+            "prefix": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 720,
+              "executable_action_sha256": "ed56945ad009ec2891d790b285c0dc87159e8881ebf41634e27d93c02437ed81",
+              "frequencies_paid": 2,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 36.09860774874687,
+                  "endpoint_state_sha256": "986dd8e35e8432433317e9afc18b057269deb2613f885fb3eb354130bf757fda",
+                  "executed_steps": 244,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004692307692307692,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 33.2191455475986,
+                  "endpoint_state_sha256": "76f39195db854f7ec900439ce549f1d0e198e2384eb186f412d028b804b503fb",
+                  "executed_steps": 239,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004596153846153846,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 35.614601496607065,
+                  "endpoint_state_sha256": "c173d22c3b7b80175a154ea0699a154e2485fb74bd7829e4502773ee2c78964b",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 37.80604359507561,
+                  "endpoint_state_sha256": "3e61b8a11deef686fa756df046617d39a565bcf5a7b12c7fc25b07eaa54697e9",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 34.02874134853482,
+                  "endpoint_state_sha256": "2b00a285037b7832a98f05465e2a903becb4467e22f40721307a1376127371d1",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 33.70853368192911,
+                  "endpoint_state_sha256": "db238ba98cc3e8f5962d7d6f53cb7b33ed63dfe24ca9d5ec44f473f91efe240e",
+                  "executed_steps": 240,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004615384615384615,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 35.61590164899826,
+                  "endpoint_state_sha256": "b369ae5a28c049f5bdf7ae351cfec671222bd1d662449b8f8e9d150f47134f06",
+                  "executed_steps": 241,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004634615384615385,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.86252245306969,
+                  "endpoint_state_sha256": "3a31e5327caaaeb917e5c997f30602404cad05712aafb4c97d282119949701d1",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.17320508075688779,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.17320508075688779,
+              "revealed_frequencies": [
+                0,
+                1
+              ],
+              "source_level": 2
+            },
+            "quantized_coefficients_sha256": "b56350e95923f1ec837df9259443170d146d3c3101258ce99a0a274f0cf4ae3b",
+            "raw_action_sha256": "f4b560aa968450cead8f8deb23665634ada3cc5324cc74fd09214b64e1632a33"
+          },
+          {
+            "candidate_binding_sha256": "c614ecbae3af418cd53065a7df5c5ddd071691e7c8ce9952cc520f46ba969c85",
+            "candidate_index": 2,
+            "full": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 1328,
+              "executable_action_sha256": "56810c356fc5d2d8862bfb9f2b3e31bf3fa86494d13c9027c4fbe0ed66e3a08d",
+              "frequencies_paid": 8,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 35.136779487133026,
+                  "endpoint_state_sha256": "3352b1c72cd43980dfede46cff548b5b23c1603eff752ea5aa950de1055e312a",
+                  "executed_steps": 246,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004730769230769231,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 35.77661404758692,
+                  "endpoint_state_sha256": "d78b6c0dec5644030290188b7a15f57fb7f4d61b15baf60933dce69763be946b",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 34.13428945094347,
+                  "endpoint_state_sha256": "5e33918d42434a4c9005cbc76a7618e63c9712ca76a27ad3a724449d2268f909",
+                  "executed_steps": 237,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004557692307692308,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 39.48713283985853,
+                  "endpoint_state_sha256": "c30fd78e152117c2b0e0a474c9ca08c18a5f7706b86c0e1ef5c6d33c4d413fd1",
+                  "executed_steps": 247,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004750000000000001,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 35.82274090126157,
+                  "endpoint_state_sha256": "a0d1104ecf1eacd0d931d6bb32c278ab22e237ad52c8ceb7fe5072d11ff482d4",
+                  "executed_steps": 240,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004615384615384615,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 33.777400981634855,
+                  "endpoint_state_sha256": "14b51ee37aa37b979670c744d53e84acfb6c9fe14604aadb5ef54383837ebece",
+                  "executed_steps": 237,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004557692307692308,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 35.23971883952618,
+                  "endpoint_state_sha256": "cde49cf153345cbc1a7ab13005c86746622b98422fcc12f100aac05c47520a8d",
+                  "executed_steps": 249,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004788461538461539,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 35.334280502051115,
+                  "endpoint_state_sha256": "2c788672d369491badab364d90b3974500b7bec301a7631967f14e63c540ef53",
+                  "executed_steps": 240,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004615384615384615,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.0,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.0,
+              "revealed_frequencies": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "source_level": 4
+            },
+            "prefix": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 720,
+              "executable_action_sha256": "f9eedb7e2cd2e8e9d6d31e950498e031f5b37de9cf201a925a79c0766cf52114",
+              "frequencies_paid": 2,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 36.73923832550645,
+                  "endpoint_state_sha256": "c081c066ecc6814131c275a4a4a4bf5053a275ea4af8f12e114ce77ce21f54ba",
+                  "executed_steps": 244,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004692307692307692,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 33.892383970320225,
+                  "endpoint_state_sha256": "16a4007229b45373c6d3d9605285cc86bf8ac9768f95f24e7ae51f4478883cbe",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 35.03820411115885,
+                  "endpoint_state_sha256": "1970ccf101a75ff803356a73736790c5808aa7070c4d5728cb0d59b99f48bc9a",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 38.08038825541735,
+                  "endpoint_state_sha256": "14eb888553f77fb02407c3bd4ddbcf3b1d4eb6f81a958cbada79f18894579d1a",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 36.516568034887314,
+                  "endpoint_state_sha256": "ffea977c889cae39a5e15a844afd61f713ab6310b867a8a8bccde45bcc7ca864",
+                  "executed_steps": 249,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004788461538461539,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 34.25993987545371,
+                  "endpoint_state_sha256": "bf984bfdae08a023116c590e5434d16f28203dddb8273299dd57105a508c9192",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 35.6477127186954,
+                  "endpoint_state_sha256": "c239be5beef0108f8d1435c57409a2bd7233733b38acf606472ee4f033bc21d2",
+                  "executed_steps": 243,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004673076923076923,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.71420609951019,
+                  "endpoint_state_sha256": "9d667f01e4092ac02e33fba75a42a7cc112f6a3de41b8f164a63bb2b9bd8d91f",
+                  "executed_steps": 241,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004634615384615385,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.1414213562373096,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.14142135623730956,
+              "revealed_frequencies": [
+                0,
+                1
+              ],
+              "source_level": 2
+            },
+            "quantized_coefficients_sha256": "d2f6edc13601fb30461fb97af5337051e60e26e9db11facf56ad74e4cdb46da4",
+            "raw_action_sha256": "c49de79745f6b41f2fc8a0305abf916dc9956539a4c88f9c22fead3ab96af51f"
+          },
+          {
+            "candidate_binding_sha256": "3dd2d9f1c45a34c990c5950ce6a24177a67a2645e095513076312725270f44e0",
+            "candidate_index": 3,
+            "full": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 1328,
+              "executable_action_sha256": "50c99bc0405cd2faa41f4f52586c5c13f137d0b97b4c806c1f7a757e476d20ca",
+              "frequencies_paid": 8,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 37.205840185284615,
+                  "endpoint_state_sha256": "19fe9cba9e169438bc225b979712bfe835079242eaf0a096f7da8f3f8302c8bb",
+                  "executed_steps": 239,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004596153846153846,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 33.43909164890647,
+                  "endpoint_state_sha256": "018a9ce3abf994c09cb7fe4065e8fadfc41696f72becc0e2334541db1198e457",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 34.99604681506753,
+                  "endpoint_state_sha256": "879f0d456ac74895b612aa5a4a84453de057389fd9805fcaa3250d15a09da2f6",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 36.322036344558,
+                  "endpoint_state_sha256": "69ba54a057bae6ecc8d4e797d9a080be3bd2401e12e08ae98f5a5d903e5b0399",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 35.065658781677485,
+                  "endpoint_state_sha256": "c49e029424961841a12542f74e91de9e69abc590b02d6d0335eaa62d2147272c",
+                  "executed_steps": 247,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004750000000000001,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 35.28578835725784,
+                  "endpoint_state_sha256": "40315748af2294520940c566b02805f96e59635ca86da565766a419343baba80",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 37.07270221039653,
+                  "endpoint_state_sha256": "f350cd5f6d4edcf9449cc1356451dec935e19146c1231c1617fbf1749fc40975",
+                  "executed_steps": 245,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047115384615384615,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 35.00202905759215,
+                  "endpoint_state_sha256": "e942bf1e139adb8a12cccfc13316404b7c1d700ed3a7b391df7740289d028c65",
+                  "executed_steps": 237,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004557692307692308,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.0,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.0,
+              "revealed_frequencies": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "source_level": 4
+            },
+            "prefix": {
+              "action_projection": {
+                "clipped_element_count": 10,
+                "contract": "coordinatewise_clip_to_env_action_spec_v1",
+                "projection_l2": 0.03772233983162117,
+                "projection_linf": 0.011928851253881545
+              },
+              "cumulative_bits": 720,
+              "executable_action_sha256": "f953b33c56950594223048d48425cc47634a12908fbeeffed9fbfd9c3096f687",
+              "frequencies_paid": 2,
+              "population": [
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "984c24f1c6b9685a9053b123a58d4e9b3b6170a5e656fdbb3e2ffb308912470c",
+                  "elapsed_seconds": 35.08178843930364,
+                  "endpoint_state_sha256": "a71c51fb6392f83fbc1bcca9f6205b1c56aa42a6545850bddf5a0354c4ba36cb",
+                  "executed_steps": 239,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004596153846153846,
+                  "sample_index": 16,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "7cc0a5d7b1ccb6e29521320e89c088f75bc8344c6d5e3013a07f4ef041603b9c",
+                  "elapsed_seconds": 32.898948311805725,
+                  "endpoint_state_sha256": "b06b7390fc423146a232b605650da2fd81017a19cd9cafaf633cdc01b460f16b",
+                  "executed_steps": 239,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004596153846153846,
+                  "sample_index": 17,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "9fc854b9e74ba51a0fe4a258c175a16881b14f8d2c0357a0dfd31781a3a23941",
+                  "elapsed_seconds": 35.00090631842613,
+                  "endpoint_state_sha256": "224129eecc31874430869cfa0c9418de8fae88150270a4a6b9be84d8912db3f0",
+                  "executed_steps": 247,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004750000000000001,
+                  "sample_index": 18,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "491aefdac749ba02e50a69cbc88eabe2b5103019ec698ee95f159eb7f981552e",
+                  "elapsed_seconds": 35.85668546333909,
+                  "endpoint_state_sha256": "0670aea065d0f8d62d523c6ef973eb9232d0543a4f9f768b45af6f5fcd9be839",
+                  "executed_steps": 242,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004653846153846153,
+                  "sample_index": 19,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "85a189df07d7b69dc625e9b06dd1898b45c6e1c28e38af405f2ad50842e81b9c",
+                  "elapsed_seconds": 35.33342481777072,
+                  "endpoint_state_sha256": "775ce21148a4883f24d1c48e41cd51060dd237c07dffcadbf663e7693c5fab4b",
+                  "executed_steps": 249,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004788461538461539,
+                  "sample_index": 20,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "a7b0cd3ec3f5d2e49e4a54a2702a94304945eb10cc002bc46bd1b7af29da9cbb",
+                  "elapsed_seconds": 34.92736159265041,
+                  "endpoint_state_sha256": "99e1d1982b20fed1098f6713f93d47abec0be455381ab97b1e417db2cf4242ef",
+                  "executed_steps": 244,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.004692307692307692,
+                  "sample_index": 21,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "1249425c818d293e992acb39f6a155ad3d0c69de603978829d19a9dc948c8be4",
+                  "elapsed_seconds": 36.88393980637193,
+                  "endpoint_state_sha256": "88fd70715ead3b767cd96cd1d2efe5ec9fbe4bb8f973db0e4fe4610787a72a11",
+                  "executed_steps": 248,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0047692307692307695,
+                  "sample_index": 22,
+                  "success": true
+                },
+                {
+                  "checkpoint_reused": false,
+                  "continuation_seed_sha256": "cf21f318daca61a620fe47600a378cf3a7a2fb9560911e7d1809e27adcaa4cef",
+                  "elapsed_seconds": 34.40000020712614,
+                  "endpoint_state_sha256": "6eea4a17bfb5e9a9cbf15011ed4be6f525ffb3b21e80cca9d437a4710e166d9d",
+                  "executed_steps": 238,
+                  "goal_fraction": 1.0,
+                  "maximum_steps": 520,
+                  "physical_cost": 0.0045769230769230765,
+                  "sample_index": 23,
+                  "success": true
+                }
+              ],
+              "projected_tail_l2_to_full": 0.17320508075688779,
+              "projection_l2": 0.03772233983162117,
+              "residual_tail_l2_upper": 0.17320508075688779,
+              "revealed_frequencies": [
+                0,
+                1
+              ],
+              "source_level": 2
+            },
+            "quantized_coefficients_sha256": "e20f87999a2a048c03728429b43340483305e7066092e56b824a68783f89dc60",
+            "raw_action_sha256": "160e618ff988004b4758b9809b85a406f2f0a5924bbbd4c680ad1adb91332a20"
+          }
+        ],
+        "checkpoint_sha256": "1aca314666ffdd62ca1cb5b0e0b0e5f836b68b81b1ef455ae1641ddd12386211",
+        "initial_state_index": 1,
+        "protocol": {
+          "candidates_sha256": "77724d1a87a4845773f6cf69468752c8c9980ffc21caf327daabaf9cf07785a6",
+          "continuation_seed_domain": "dsat-e3-libero10-paired-continuation-20260923",
+          "depth_rows": {
+            "full": 8,
+            "prefix": 2
+          },
+          "elapsed_seconds": 2282.448040407151,
+          "execution_contract": {
+            "action_horizon": 32,
+            "maximum_steps": 520,
+            "num_inference_steps": 1,
+            "replan_steps": 10,
+            "spectral_scale": 10.0,
+            "wait_steps": 30
+          },
+          "panel_sha256": "3a6b30f597096adb37be463f9d7b03dd2243c067e05debf1ceb72f4331b018e8",
+          "physical_branch_rollouts": 64,
+          "sample_start": 16,
+          "sample_stop": 24
+        },
+        "root_state_sha256": "0b664b599a24c150b7b359273ada24886c27726fdf6667e73d392990971a126a",
+        "schema": "dsat-libero10-depth-continuation-root-v1",
+        "scientific_result": true,
+        "split": "test",
+        "suite": "libero_10",
+        "task_id": 1
+      }
+    ]
+  },
+  "runtime": {
+    "dino_model_sha256": "1f9ed8a2378d65e24bb710ba522ac9fa7be4e036d7aefb4384ce022833926332",
+    "dino_repository": "timm/vit_base_patch16_dinov3.lvd1689m",
+    "dino_revision": "c6a5fb7d12bbd3cf3b0079253141c3332aaed7da",
+    "egl_probe": {
+      "egl_loaded": true,
+      "platform": "EGLPlatform"
+    },
+    "egl_runtime_distribution": "Ubuntu 22.04 LTS (Jammy)",
+    "egl_runtime_package_count": 49,
+    "egl_runtime_schema": "dsat-jammy-egl-runtime-v1",
+    "mujoco": "3.3.2",
+    "pip_identity": "pip 24.0 from /usr/local/lib/python3.10/dist-packages/pip (python 3.10)",
+    "robosuite": "1.4.0",
+    "runtime_install_mode": "offline-target",
+    "torch": "2.7.1+cu126",
+    "torchvision": "0.22.1+cu126",
+    "transformers": "4.49.0"
+  },
+  "schema": "dsat-libero10-depth-panel-stage-v1",
+  "scientific_result": true,
+  "started_at_utc": "2026-09-23T14:01:04.324622Z",
+  "status": "complete"
+}

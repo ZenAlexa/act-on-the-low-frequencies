@@ -1,0 +1,40 @@
+{
+  "schema": "dsat-pi05-every-chunk-protocol-v1",
+  "frozen_date_utc": "2026-11-08",
+  "registered_before_any_result": true,
+  "follows": "pi05-every-chunk-protocol.json",
+  "relation": "replicates",
+  "question": "Does the pi0.5 every-chunk result replicate at a second seed, and does pooling the two seeds give every suite an operating point?",
+  "policy": "openpi pi05_libero, gs://openpi-assets/checkpoints/pi05_libero, served by openpi scripts/serve_policy.py at github.com/Physical-Intelligence/openpi@215abfb217dbac7d5f1273282331b9b1866c0479 (JAX 0.5.3, bfloat16 parameters)",
+  "client": "eval_pi05_libero_every_chunk.py, the episode loop of openpi examples/libero/main.py at the same revision: seed 8, environment seeded per task, ten settling steps, 224-pixel padded agent and wrist views, the official per-suite step limits, five of the ten predicted steps executed per call; LIBERO at 8f1084e3132a39270c3a13ebe37270a43ece2a01 in the OpenVLA-OFT H200 runtime",
+  "runtime": "an H200 server; run_pi05_jobs.sh pi05-every-chunk-seed8; each shard starts a fresh policy server, as at seed 7",
+  "protocol": {
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms; a task-seed unit is one task at one seed",
+    "seed": 8
+  },
+  "arms": {
+    "native": "the policy's actions as served",
+    "freq5": "the quantized full code: the temporal DCT of the five executed steps, every coefficient rounded at scale 10, all five rows",
+    "freq2": "the two lowest rows of the same code",
+    "freq4": "the four lowest rows"
+  },
+  "codec": "progressive_fast.encode_progressive_spectral with the geometric band layout (1, 2, 4, 5) at scale 10; the receiver executes the decoded chunk as the official client executes the policy's actions, with no added post-processing",
+  "bit_accounting": "Fixed-length stream with one byte per coefficient: 400 header bits, 88 bits per band field and 16 + 7 x 8 bits per row, so freq5 sends 1,112 bits, freq4 952 and freq2 720; the recorded stream bits use the codec's variable-length integers",
+  "decision_rule": {
+    "registered_test": "one-sided exact sign-flip test against freq5, 2-point tolerance, level 0.025, over the 10 per-task success differences at seed 8 and over the 20 task-seed differences of seeds 7 and 8 pooled, as in the OpenVLA-OFT pooled Goal test",
+    "replication": "the seed-7 operating point of a suite (four rows on Spatial and Goal, two rows on Object) replicates if the same arm passes the registered test at seed 8 alone",
+    "pooled_operating_point": "per suite, freq2 if it passes the pooled test; otherwise freq4 if it passes; otherwise none",
+    "prefix_keeps_success": "on a suite if its pooled operating point exists; the two-seed study answers yes for pi0.5 if every suite has one",
+    "reported": "every arm at seed 8 and pooled; native against freq5 with the two-sided exact sign test over paired episodes; bits and times per call; the seed-7 run enters unchanged from pi05-every-chunk-v1.json"
+  },
+  "cost": "8,000 episodes, about 160 shard-hours on GPUs 3-6 of an H200 server"
+}

@@ -1,0 +1,115 @@
+{
+  "contrasts": [
+    {
+      "arm": "freq_2",
+      "arm_losses": 25,
+      "arm_wins": 14,
+      "exact_sign_test_p_value": 0.10812902140605729,
+      "non_inferior": false,
+      "non_inferiority_p_value": 0.6640625,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "reference": "quantized_full",
+      "success_delta_points": -2.2000000000000006,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -2.0000000000000018,
+        0.0,
+        0.0,
+        0.0,
+        -5.999999999999995,
+        -4.0000000000000036,
+        0.0,
+        2.0000000000000018,
+        -6.000000000000005,
+        -6.000000000000005
+      ]
+    },
+    {
+      "arm": "freq_4",
+      "arm_losses": 1,
+      "arm_wins": 3,
+      "exact_sign_test_p_value": 0.625,
+      "non_inferior": true,
+      "non_inferiority_p_value": 0.001953125,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "reference": "quantized_full",
+      "success_delta_points": 0.39999999999999925,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        0.0,
+        3.9999999999999925,
+        0.0,
+        2.0000000000000018,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.0000000000000018
+      ]
+    },
+    {
+      "arm": "quantized_full",
+      "arm_losses": 27,
+      "arm_wins": 19,
+      "exact_sign_test_p_value": 0.3019956131896606,
+      "non_inferior": false,
+      "non_inferiority_p_value": 0.4453125,
+      "non_inferiority_tolerance_points": 2.0,
+      "paired_episode_count": 500,
+      "reference": "native_full",
+      "success_delta_points": -1.6000000000000003,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -2.0000000000000018,
+        -5.999999999999995,
+        4.0000000000000036,
+        0.0,
+        5.999999999999995,
+        -2.0000000000000018,
+        -8.000000000000007,
+        -2.0000000000000018,
+        -9.999999999999998,
+        4.0000000000000036
+      ]
+    }
+  ],
+  "preregistration": "openvla-oft-frequency-truncation-preregistration.json",
+  "schema": "openvla-oft-frequency-truncation-partial-v1",
+  "summaries": [
+    {
+      "arm": "native_full",
+      "episode_count": 500,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 16840,
+      "success_percentage": 93.8,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "quantized_full",
+      "episode_count": 500,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 17148,
+      "success_percentage": 92.2,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "freq_2",
+      "episode_count": 500,
+      "payload_bits_per_call": 720.0,
+      "policy_calls": 17515,
+      "success_percentage": 90.0,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "freq_4",
+      "episode_count": 500,
+      "payload_bits_per_call": 952.0,
+      "policy_calls": 17128,
+      "success_percentage": 92.6,
+      "suite": "libero_10"
+    }
+  ]
+}

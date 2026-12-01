@@ -1,0 +1,28 @@
+{
+  "schema": "dsat-openvla-oft-libero10-time-truncation-protocol-v1",
+  "frozen_date_utc": "2026-10-25",
+  "registered_before_any_result": true,
+  "question": "On LIBERO-10, what success and payload does time truncation at depth four reach under the every-chunk protocol, so that the every-chunk table compares the frequency prefixes with the time-truncation baseline on all three suites?",
+  "policy": "OpenVLA-OFT official LIBERO-10 checkpoint moojink/openvla-7b-oft-finetuned-libero-10 at revision 95220f9a3421a7ff12d4218e73d09ade830fa9a3, seed 7, the checkpoint of openvla-oft-libero10-every-chunk-shards-20260924",
+  "protocol": {
+    "suites": ["libero_10"],
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms"
+  },
+  "arms": {
+    "time_4": "the leading four of the eight generated steps executed per call, a new call after every four steps, native continuous actions (scripts/run_libero_task_shard.py --open-loop-steps 4)",
+    "native_full_rerun": "eight steps executed per call, native continuous actions, in the rebuilt runtime of time_4 (--open-loop-steps 8)"
+  },
+  "new_runs": ["time_4", "native_full_rerun"],
+  "references": "openvla-oft-libero10-every-chunk-shards-20260924: native_full, quantized_full, freq_2 and freq_4, run on an H200 server on 2026-09-24",
+  "runtime": "an H200 server. The 2026-09-24 environment was reclaimed; the runtime is rebuilt with the package versions the reference shards record (torch 2.9.0, transformers 4.40.1 from the OpenVLA-OFT fork, tensorflow 2.15.0, robosuite 1.4.1, mujoco 3.3.4) and OSMesa from conda-forge mesalib. native_full_rerun measures the rebuilt runtime against the stored native_full episodes.",
+  "contrasts": [
+    "time_4 against native_full (the stored reference, as for Spatial and Goal)",
+    "time_4 against native_full_rerun (same runtime)",
+    "native_full_rerun against native_full (runtime agreement)"
+  ],
+  "reporting": "time_4 enters the every-chunk table as the LIBERO-10 time-truncation row with success, paired wins and losses against native execution, calls, bits per call and the bit ratio priced as for Spatial and Goal; the runtime agreement is reported with it. Every completed episode is reported; a failed or missing shard is reported as missing.",
+  "analysis_owner": "wrap_openvla_oft_runs.py and analyze_openvla_oft_official_scale.py"
+}

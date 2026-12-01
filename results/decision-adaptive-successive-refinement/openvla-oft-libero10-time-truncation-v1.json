@@ -1,0 +1,113 @@
+{
+  "contrasts": [
+    {
+      "arm": "time_4",
+      "arm_losses": 43,
+      "arm_wins": 11,
+      "exact_sign_test_p_value": 1.4013057456185862e-05,
+      "paired_episode_count": 500,
+      "reference": "native_full",
+      "success_delta_points": -6.400000000000001,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -6.000000000000005,
+        -5.999999999999995,
+        2.0000000000000018,
+        0.0,
+        7.9999999999999964,
+        -2.0000000000000018,
+        -18.000000000000004,
+        -2.0000000000000018,
+        -26.0,
+        -14.000000000000002
+      ]
+    },
+    {
+      "arm": "time_4",
+      "arm_losses": 41,
+      "arm_wins": 13,
+      "exact_sign_test_p_value": 0.00017512673440589488,
+      "paired_episode_count": 500,
+      "reference": "native_full_rerun",
+      "success_delta_points": -5.6000000000000005,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -4.0000000000000036,
+        -3.9999999999999925,
+        0.0,
+        0.0,
+        6.000000000000005,
+        0.0,
+        -18.000000000000004,
+        0.0,
+        -28.000000000000004,
+        -8.000000000000007
+      ]
+    },
+    {
+      "arm": "native_full_rerun",
+      "arm_losses": 14,
+      "arm_wins": 10,
+      "exact_sign_test_p_value": 0.5412561893463135,
+      "paired_episode_count": 500,
+      "reference": "native_full",
+      "success_delta_points": -0.8000000000000007,
+      "suite": "libero_10",
+      "task_success_differences_points": [
+        -2.0000000000000018,
+        -2.0000000000000018,
+        2.0000000000000018,
+        0.0,
+        1.9999999999999907,
+        -2.0000000000000018,
+        0.0,
+        -2.0000000000000018,
+        2.0000000000000018,
+        -5.999999999999995
+      ]
+    }
+  ],
+  "episode_count_per_suite_arm": 500,
+  "protocol": "openvla-oft-libero10-time-truncation-protocol.json",
+  "runtime_agreement": {
+    "identical_outcome_and_calls": 265,
+    "paired_episode_count": 500
+  },
+  "schema": "openvla-oft-libero10-time-truncation-v1",
+  "summaries": [
+    {
+      "arm": "native_full",
+      "episode_count": 500,
+      "payload_bits": 22363520,
+      "payload_bits_measured": false,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 16840,
+      "success_percentage": 93.8,
+      "successes": 469,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "native_full_rerun",
+      "episode_count": 500,
+      "payload_bits": 22670288,
+      "payload_bits_measured": false,
+      "payload_bits_per_call": 1328.0,
+      "policy_calls": 17071,
+      "success_percentage": 93.0,
+      "successes": 465,
+      "suite": "libero_10"
+    },
+    {
+      "arm": "time_4",
+      "episode_count": 500,
+      "payload_bits": 35016464,
+      "payload_bits_measured": false,
+      "payload_bits_per_call": 952.0,
+      "policy_calls": 36782,
+      "success_percentage": 87.4,
+      "successes": 437,
+      "suite": "libero_10"
+    }
+  ],
+  "task_count_per_suite": 10
+}

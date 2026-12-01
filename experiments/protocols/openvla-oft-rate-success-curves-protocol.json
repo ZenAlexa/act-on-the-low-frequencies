@@ -1,0 +1,26 @@
+{
+  "schema": "dsat-openvla-oft-rate-success-curves-protocol-v1",
+  "frozen_date_utc": "2026-11-12",
+  "registered_before_any_result": true,
+  "follows": ["openvla-oft-equal-bit-codes-protocol.json", "openvla-oft-every-chunk-extensions-protocol.json", "openvla-oft-libero10-coded-equal-bits-protocol.json"],
+  "relation": "extends",
+  "question": "How does closed-loop task success change with the coefficient bits sent per call for three codes of a finished chunk: the lowest cosine rows, evenly spaced waypoints with linear interpolation, and uniform binning of every step?",
+  "origin": "success against communication cost as curves, for several k, several waypoint counts and several quantization step sizes.",
+  "policy": "OpenVLA-OFT LIBERO checkpoints of openvla-oft-second-seed-protocol.json (Spatial 6d0231af, Goal c2d0f9fb, LIBERO-10 95220f9a) on the H200 runtime $ROOT",
+  "runtime": "an H200 server, run_openvla_oft_jobs.sh rate-success-curves, then rate-success-curves-extension",
+  "bits": "coefficient bits per call for 8 steps and 7 action dimensions: k cosine rows or n waypoints at one byte per value send 56k or 56n bits, and b-bit binning of every step sends 56b bits; the wire header is common to the cosine and waypoint codes and excluded",
+  "arms": {
+    "cosine_rows": "k = 1, 2, 4, 8 (56, 112, 224, 448 bits); Spatial and Goal at seed 7 reuse freq1 of every-chunk-extensions and freq2 and freq8 of equal-bit-codes and add freq4; LIBERO-10 at seed 8 reuses second-seed and every-chunk-extensions",
+    "waypoints": "n = 1, 2, 4 (56, 112, 224 bits), steps at round(linspace(0, 7, n)) coded at one byte per value and interpolated linearly, one waypoint holding the first step; eight waypoints are the quantized full code; Spatial and Goal reuse time2 and add time1 and time4; LIBERO-10 reuses time4 and adds time1 and time2",
+    "binning": "b = 1, 2, 3, 4, 8 bits per value over the checkpoint's [q01, q99] range (56, 112, 168, 224, 448 bits); Spatial and Goal reuse the 2-bit pilot and add 1, 3, 4 and 8 bits; LIBERO-10 reuses 2, 3 and 4 bits and adds 1 and 8 bits"
+  },
+  "seeds": "Spatial and Goal at seed 7, LIBERO-10 at evaluation and environment seed 8, the seeds of the reused arms",
+  "schedule": "freq4 and time4 on Spatial and Goal run all 50 official initial states of every task; every other new arm first runs initial states 0-9 of every task (100 episodes) and extends to all 50 only if it comes within 5 points of its cosine reference on the same 100 pairs, the reference being the cosine arm with the smallest payload at or above the arm's payload",
+  "pairing": "by suite, task, official initial state and seed with the reused shards",
+  "decision_rule": {
+    "reported": "per suite and arm, success, paired wins and losses against the quantized full code, and the registered non-inferiority test (tolerance 2 points, one-sided task-level sign-flip test at 0.025) for arms with all 50 states",
+    "pilot_failure": "a pilot arm that falls at least 5 points below its cosine reference with an exact two-sided paired sign test P <= 0.05 is recorded as losing success at that payload and does not extend",
+    "frontier": "per suite, the smallest coefficient payload at which each code family passes the registered test; the cosine rows lead on a suite if their smallest passing payload is below that of waypoints and of binning, and a family that passes at the same or a smaller payload is reported as such"
+  },
+  "cost": "stage one about 3,000 Spatial and Goal episodes at 25 s and 400 LIBERO-10 episodes at 50 s, about 27 GPU-hours on shared H200 GPUs; extensions at most 400 episodes per extended arm"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "dsat-openvla-oft-equal-bit-codes-protocol-v1",
+  "frozen_date_utc": "2026-11-06",
+  "registered_before_any_result": true,
+  "question": "At the coefficient payload of the two-row prefix, 112 bits per call of 8 steps and 7 axes, how do simple equal-bit codes of the same chunk compare with the cosine prefix in closed-loop success: subsampling to two waypoints with linear interpolation, and OpenVLA-style uniform binning of every action value at 2 bits?",
+  "policy": "OpenVLA-OFT official LIBERO Spatial and Goal checkpoints at the revisions of openvla-oft-frequency-truncation-preregistration.json, seed 7, environment seed 0 (the official runner)",
+  "protocol": {
+    "suites": ["libero_spatial", "libero_goal"],
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms"
+  },
+  "bit_accounting": "Coefficient payload without the shared header and band fields: freq_2 sends 2 rows x 7 axes x 8 bits = 112 bits; time_samples_2 sends 2 steps x 7 axes x 8 bits = 112 bits; uniform_2 sends 8 steps x 7 axes x 2 bits = 112 bits; quantized_full sends 8 x 7 x 8 = 448 bits. The wire codec adds the same 400-bit header and band fields to freq_2, time_samples_2 and quantized_full (720, 720 and 1,328 bits); uniform_2 needs no header because both ends read the bin edges from the checkpoint.",
+  "arms": {
+    "quantized_full": "every chunk through the temporal DCT codec at scale 10, all eight rows (--frequency-rows 8)",
+    "freq_2": "the lowest two cosine rows (--frequency-rows 2)",
+    "time_samples_2": "steps 0 and 7 of every chunk coded at scale 10, steps 1 to 6 interpolated linearly (--time-samples 2)",
+    "uniform_2": "every value of every step mapped to one of 4 equal bins over the checkpoint's [q01, q99] range of that axis and decoded to the bin centre, as OpenVLA discretizes actions into 256 bins (--uniform-bits 2)"
+  },
+  "new_runs": ["quantized_full", "freq_2", "time_samples_2", "uniform_2"],
+  "uniform_2_schedule": "uniform_2 first runs a pilot on official initial states 0-9 of every task (100 episodes per suite). If on either suite its pilot success is within 5 points of freq_2 on the same 100 pairs, uniform_2 extends to all 50 initial states of both suites; otherwise the pilot is the reported result.",
+  "runtime": "an H200 server, one rebuilt runtime for all four arms (setup_openvla_oft_runtime.sh). The waypoint shards of openvla-oft-time-code-protocol.json, run on a GPU cluster, are reported as a cross-runtime replication of time_samples_2 on their nine tasks.",
+  "contrasts": [
+    "time_samples_2 against freq_2",
+    "uniform_2 against freq_2",
+    "freq_2 against quantized_full",
+    "time_samples_2 against quantized_full"
+  ],
+  "test": "the exact two-sided sign test on paired episodes for each contrast against freq_2, and the registered task-level one-sided sign-flip test at tolerance 2 points and level 0.025 against quantized_full",
+  "decision_rule": {
+    "waypoints_equal": "time_samples_2 is within 1 point of freq_2 on both suites and passes non-inferiority to quantized_full wherever freq_2 passes it: at this payload, a smooth two-sample time code keeps success as the cosine prefix does",
+    "waypoints_worse": "on Spatial or Goal, time_samples_2 falls at least 2 points below freq_2 with a two-sided paired sign test P <= 0.05, or fails non-inferiority where freq_2 passes",
+    "uniform_worse": "uniform_2 falls at least 5 points below freq_2 on a suite with a two-sided paired sign test P <= 0.05: spending the same bits on coarse amplitudes of every step loses success that the low-frequency prefix keeps",
+    "otherwise": "inconclusive at the run size; the paired counts are reported"
+  },
+  "reporting": "Every completed episode is reported, including the pilot when uniform_2 extends. A failed or missing shard is reported as missing.",
+  "analysis_owner": "wrap_openvla_oft_runs.py and analyze_openvla_oft_official_scale.py"
+}

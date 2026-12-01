@@ -1,0 +1,631 @@
+{
+  "schema": "dsat-pi05-every-chunk-v1",
+  "protocol": "pi05-every-chunk-protocol.json",
+  "seed": 7,
+  "registered_test": {
+    "tolerance_points": 2.0,
+    "level": 0.025,
+    "unit": "task, 10 per suite",
+    "reference": "freq5, the quantized full code"
+  },
+  "suites": {
+    "libero_spatial": {
+      "arms": {
+        "native": {
+          "episodes": 500,
+          "successes": 491,
+          "success_rate_percent": 98.2,
+          "calls": 10836,
+          "environment_errors": 0,
+          "server_infer_ms_median": 53.6
+        },
+        "freq5": {
+          "episodes": 500,
+          "successes": 493,
+          "success_rate_percent": 98.6,
+          "calls": 10834,
+          "environment_errors": 0,
+          "server_infer_ms_median": 54.45,
+          "fixed_length_bits_per_call": 1112,
+          "stream_bits_per_call_mean": 1112.0,
+          "codec_ms_median": 0.353
+        },
+        "freq2": {
+          "episodes": 500,
+          "successes": 491,
+          "success_rate_percent": 98.2,
+          "calls": 10935,
+          "environment_errors": 0,
+          "server_infer_ms_median": 53.6,
+          "fixed_length_bits_per_call": 720,
+          "stream_bits_per_call_mean": 720.0,
+          "codec_ms_median": 0.341
+        },
+        "freq4": {
+          "episodes": 500,
+          "successes": 492,
+          "success_rate_percent": 98.4,
+          "calls": 10844,
+          "environment_errors": 0,
+          "server_infer_ms_median": 54.4,
+          "fixed_length_bits_per_call": 952,
+          "stream_bits_per_call_mean": 952.0,
+          "codec_ms_median": 0.345
+        }
+      },
+      "contrasts": {
+        "freq2_vs_freq5": {
+          "suite": "libero_spatial",
+          "arm": "freq2",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 5,
+          "arm_losses": 7,
+          "exact_sign_test_p_value": 0.7744140625,
+          "success_delta_points": -0.39999999999999925,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            0.0,
+            -4.0000000000000036,
+            2.0000000000000018,
+            -3.9999999999999925,
+            2.0000000000000018,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.0380859375,
+          "non_inferior": false
+        },
+        "freq4_vs_freq5": {
+          "suite": "libero_spatial",
+          "arm": "freq4",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 0,
+          "arm_losses": 1,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": -0.20000000000000018,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.0000000000000018
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.001953125,
+          "non_inferior": true
+        },
+        "native_vs_freq5": {
+          "suite": "libero_spatial",
+          "arm": "native",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 7,
+          "arm_losses": 9,
+          "exact_sign_test_p_value": 0.803619384765625,
+          "success_delta_points": -0.40000000000000036,
+          "task_success_differences_points": [
+            0.0,
+            -2.0000000000000018,
+            0.0,
+            -2.0000000000000018,
+            0.0,
+            4.0000000000000036,
+            2.0000000000000018,
+            0.0,
+            0.0,
+            -6.000000000000005
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.0703125,
+          "non_inferior": false
+        },
+        "freq2_vs_native": {
+          "suite": "libero_spatial",
+          "arm": "freq2",
+          "reference": "native",
+          "paired_episode_count": 500,
+          "arm_wins": 8,
+          "arm_losses": 8,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": 1.0658141036401502e-15,
+          "task_success_differences_points": [
+            0.0,
+            2.0000000000000018,
+            0.0,
+            -2.0000000000000018,
+            2.0000000000000018,
+            -7.9999999999999964,
+            0.0,
+            0.0,
+            0.0,
+            6.000000000000005
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.076171875,
+          "non_inferior": false
+        }
+      },
+      "operating_point": "freq4",
+      "prefix_keeps_success": true
+    },
+    "libero_object": {
+      "arms": {
+        "native": {
+          "episodes": 500,
+          "successes": 498,
+          "success_rate_percent": 99.6,
+          "calls": 14553,
+          "environment_errors": 0,
+          "server_infer_ms_median": 62.7
+        },
+        "freq5": {
+          "episodes": 500,
+          "successes": 492,
+          "success_rate_percent": 98.4,
+          "calls": 14595,
+          "environment_errors": 0,
+          "server_infer_ms_median": 58.8,
+          "fixed_length_bits_per_call": 1112,
+          "stream_bits_per_call_mean": 1112.0,
+          "codec_ms_median": 0.357
+        },
+        "freq2": {
+          "episodes": 500,
+          "successes": 494,
+          "success_rate_percent": 98.8,
+          "calls": 14511,
+          "environment_errors": 0,
+          "server_infer_ms_median": 61.9,
+          "fixed_length_bits_per_call": 720,
+          "stream_bits_per_call_mean": 720.0,
+          "codec_ms_median": 0.346
+        },
+        "freq4": {
+          "episodes": 500,
+          "successes": 492,
+          "success_rate_percent": 98.4,
+          "calls": 14595,
+          "environment_errors": 0,
+          "server_infer_ms_median": 59.4,
+          "fixed_length_bits_per_call": 952,
+          "stream_bits_per_call_mean": 952.0,
+          "codec_ms_median": 0.353
+        }
+      },
+      "contrasts": {
+        "freq2_vs_freq5": {
+          "suite": "libero_object",
+          "arm": "freq2",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 8,
+          "arm_losses": 6,
+          "exact_sign_test_p_value": 0.79052734375,
+          "success_delta_points": 0.40000000000000036,
+          "task_success_differences_points": [
+            6.000000000000005,
+            2.0000000000000018,
+            -2.0000000000000018,
+            2.0000000000000018,
+            0.0,
+            -2.0000000000000018,
+            0.0,
+            2.0000000000000018,
+            -2.0000000000000018,
+            -2.0000000000000018
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.015625,
+          "non_inferior": true
+        },
+        "freq4_vs_freq5": {
+          "suite": "libero_object",
+          "arm": "freq4",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 0,
+          "arm_losses": 0,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": 0.0,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.0009765625,
+          "non_inferior": true
+        },
+        "native_vs_freq5": {
+          "suite": "libero_object",
+          "arm": "native",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 8,
+          "arm_losses": 2,
+          "exact_sign_test_p_value": 0.109375,
+          "success_delta_points": 1.200000000000001,
+          "task_success_differences_points": [
+            6.000000000000005,
+            2.0000000000000018,
+            -2.0000000000000018,
+            6.000000000000005,
+            0.0,
+            0.0,
+            0.0,
+            2.0000000000000018,
+            0.0,
+            -2.0000000000000018
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.00390625,
+          "non_inferior": true
+        },
+        "freq2_vs_native": {
+          "suite": "libero_object",
+          "arm": "freq2",
+          "reference": "native",
+          "paired_episode_count": 500,
+          "arm_wins": 2,
+          "arm_losses": 6,
+          "exact_sign_test_p_value": 0.2890625,
+          "success_delta_points": -0.8000000000000007,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            0.0,
+            -4.0000000000000036,
+            0.0,
+            -2.0000000000000018,
+            0.0,
+            0.0,
+            -2.0000000000000018,
+            0.0
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.03515625,
+          "non_inferior": false
+        }
+      },
+      "operating_point": "freq2",
+      "prefix_keeps_success": true
+    },
+    "libero_goal": {
+      "arms": {
+        "native": {
+          "episodes": 500,
+          "successes": 479,
+          "success_rate_percent": 95.8,
+          "calls": 11959,
+          "environment_errors": 0,
+          "server_infer_ms_median": 82.6
+        },
+        "freq5": {
+          "episodes": 500,
+          "successes": 480,
+          "success_rate_percent": 96.0,
+          "calls": 11999,
+          "environment_errors": 0,
+          "server_infer_ms_median": 83.9,
+          "fixed_length_bits_per_call": 1112,
+          "stream_bits_per_call_mean": 1112.0,
+          "codec_ms_median": 0.434
+        },
+        "freq2": {
+          "episodes": 500,
+          "successes": 481,
+          "success_rate_percent": 96.2,
+          "calls": 12031,
+          "environment_errors": 0,
+          "server_infer_ms_median": 81.4,
+          "fixed_length_bits_per_call": 720,
+          "stream_bits_per_call_mean": 720.0,
+          "codec_ms_median": 0.406
+        },
+        "freq4": {
+          "episodes": 500,
+          "successes": 478,
+          "success_rate_percent": 95.6,
+          "calls": 12082,
+          "environment_errors": 0,
+          "server_infer_ms_median": 83.7,
+          "fixed_length_bits_per_call": 952,
+          "stream_bits_per_call_mean": 952.0,
+          "codec_ms_median": 0.42
+        }
+      },
+      "contrasts": {
+        "freq2_vs_freq5": {
+          "suite": "libero_goal",
+          "arm": "freq2",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 12,
+          "arm_losses": 11,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": 0.20000000000000018,
+          "task_success_differences_points": [
+            4.0000000000000036,
+            0.0,
+            -4.0000000000000036,
+            2.0000000000000018,
+            0.0,
+            -2.0000000000000018,
+            -4.0000000000000036,
+            2.0000000000000018,
+            0.0,
+            4.0000000000000036
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.03515625,
+          "non_inferior": false
+        },
+        "freq4_vs_freq5": {
+          "suite": "libero_goal",
+          "arm": "freq4",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 4,
+          "arm_losses": 6,
+          "exact_sign_test_p_value": 0.75390625,
+          "success_delta_points": -0.39999999999999925,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            0.0,
+            -2.0000000000000018,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.9999999999999907
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.00390625,
+          "non_inferior": true
+        },
+        "native_vs_freq5": {
+          "suite": "libero_goal",
+          "arm": "native",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 15,
+          "arm_losses": 16,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": -0.19999999999999912,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            -4.0000000000000036,
+            6.000000000000005,
+            0.0,
+            2.0000000000000018,
+            -2.0000000000000018,
+            2.0000000000000018,
+            0.0,
+            -5.999999999999995
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.0859375,
+          "non_inferior": false
+        },
+        "freq2_vs_native": {
+          "suite": "libero_goal",
+          "arm": "freq2",
+          "reference": "native",
+          "paired_episode_count": 500,
+          "arm_wins": 13,
+          "arm_losses": 11,
+          "exact_sign_test_p_value": 0.8388197422027588,
+          "success_delta_points": 0.3999999999999993,
+          "task_success_differences_points": [
+            4.0000000000000036,
+            0.0,
+            0.0,
+            -4.0000000000000036,
+            0.0,
+            -4.0000000000000036,
+            -2.0000000000000018,
+            0.0,
+            0.0,
+            9.999999999999998
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.056640625,
+          "non_inferior": false
+        }
+      },
+      "operating_point": "freq4",
+      "prefix_keeps_success": true
+    },
+    "libero_10": {
+      "arms": {
+        "native": {
+          "episodes": 500,
+          "successes": 469,
+          "success_rate_percent": 93.8,
+          "calls": 27539,
+          "environment_errors": 0,
+          "server_infer_ms_median": 101.0
+        },
+        "freq5": {
+          "episodes": 500,
+          "successes": 462,
+          "success_rate_percent": 92.4,
+          "calls": 28198,
+          "environment_errors": 0,
+          "server_infer_ms_median": 93.8,
+          "fixed_length_bits_per_call": 1112,
+          "stream_bits_per_call_mean": 1112.0,
+          "codec_ms_median": 0.524
+        },
+        "freq2": {
+          "episodes": 500,
+          "successes": 460,
+          "success_rate_percent": 92.0,
+          "calls": 28168,
+          "environment_errors": 0,
+          "server_infer_ms_median": 94.3,
+          "fixed_length_bits_per_call": 720,
+          "stream_bits_per_call_mean": 720.0,
+          "codec_ms_median": 0.503
+        },
+        "freq4": {
+          "episodes": 500,
+          "successes": 461,
+          "success_rate_percent": 92.2,
+          "calls": 28209,
+          "environment_errors": 0,
+          "server_infer_ms_median": 99.7,
+          "fixed_length_bits_per_call": 952,
+          "stream_bits_per_call_mean": 952.0,
+          "codec_ms_median": 0.517
+        }
+      },
+      "contrasts": {
+        "freq2_vs_freq5": {
+          "suite": "libero_10",
+          "arm": "freq2",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 24,
+          "arm_losses": 26,
+          "exact_sign_test_p_value": 0.887724827340783,
+          "success_delta_points": -0.40000000000000036,
+          "task_success_differences_points": [
+            0.0,
+            2.0000000000000018,
+            -4.0000000000000036,
+            4.0000000000000036,
+            -4.0000000000000036,
+            -4.0000000000000036,
+            9.999999999999998,
+            2.0000000000000018,
+            -9.999999999999998,
+            0.0
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.2255859375,
+          "non_inferior": false
+        },
+        "freq4_vs_freq5": {
+          "suite": "libero_10",
+          "arm": "freq4",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 4,
+          "arm_losses": 5,
+          "exact_sign_test_p_value": 1.0,
+          "success_delta_points": -0.20000000000000023,
+          "task_success_differences_points": [
+            -5.999999999999995,
+            0.0,
+            3.9999999999999925,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.037109375,
+          "non_inferior": false
+        },
+        "native_vs_freq5": {
+          "suite": "libero_10",
+          "arm": "native",
+          "reference": "freq5",
+          "paired_episode_count": 500,
+          "arm_wins": 29,
+          "arm_losses": 22,
+          "exact_sign_test_p_value": 0.4010619910279374,
+          "success_delta_points": 1.4000000000000012,
+          "task_success_differences_points": [
+            0.0,
+            2.0000000000000018,
+            1.9999999999999907,
+            2.0000000000000018,
+            -2.0000000000000018,
+            0.0,
+            8.000000000000007,
+            2.0000000000000018,
+            -3.9999999999999925,
+            4.0000000000000036
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.0078125,
+          "non_inferior": true
+        },
+        "freq2_vs_native": {
+          "suite": "libero_10",
+          "arm": "freq2",
+          "reference": "native",
+          "paired_episode_count": 500,
+          "arm_wins": 20,
+          "arm_losses": 29,
+          "exact_sign_test_p_value": 0.2528697301676033,
+          "success_delta_points": -1.8000000000000018,
+          "task_success_differences_points": [
+            0.0,
+            0.0,
+            -5.999999999999995,
+            2.0000000000000018,
+            -2.0000000000000018,
+            -4.0000000000000036,
+            1.9999999999999907,
+            0.0,
+            -6.000000000000005,
+            -4.0000000000000036
+          ],
+          "non_inferiority_tolerance_points": 2.0,
+          "non_inferiority_p_value": 0.5,
+          "non_inferior": false
+        }
+      },
+      "operating_point": null,
+      "prefix_keeps_success": false
+    }
+  },
+  "suites_kept": [
+    "libero_spatial",
+    "libero_object",
+    "libero_goal"
+  ],
+  "energy_success": {
+    "tasks": 40,
+    "rows": 2,
+    "spearman": 0.15676529469765596,
+    "permutation_p_two_sided": 0.33453,
+    "dropped_share_percent_range": [
+      0.009184940871943137,
+      0.31697794535252644
+    ]
+  },
+  "quantized_energy_share_by_row_percent": [
+    97.21015091492767,
+    2.6798248547639605,
+    0.10063183945822578,
+    0.009044762950281936,
+    0.0003476278998684872
+  ]
+}

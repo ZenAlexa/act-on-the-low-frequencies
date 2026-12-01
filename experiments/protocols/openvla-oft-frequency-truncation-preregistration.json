@@ -1,0 +1,35 @@
+{
+  "schema": "openvla-oft-frequency-truncation-preregistration-v1",
+  "registered_before_any_result": true,
+  "policy": "OpenVLA-OFT official LIBERO checkpoints, revisions and seed 7 of official-scale-openvla-oft-v1.json",
+  "protocol": {
+    "suites": ["libero_spatial", "libero_goal"],
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms"
+  },
+  "arms": {
+    "native_full": "existing depth-eight records, eight continuous steps executed per call",
+    "time_4": "existing prefix-depth-four records, the leading four steps executed per call",
+    "quantized_full": "every chunk passes the repository's orthonormal temporal DCT and scalar quantizer with all eight rows kept, eight steps executed per call",
+    "freq_2": "every chunk keeps the first two DCT rows of the same code, remaining rows zero, eight steps executed per call",
+    "freq_4": "every chunk keeps the first four DCT rows of the same code, remaining rows zero, eight steps executed per call"
+  },
+  "new_runs": ["quantized_full", "freq_2", "freq_4"],
+  "primary_table_columns": ["arm", "policy calls", "measured payload bits per call", "success"],
+  "primary_contrasts": [
+    "freq_2 against quantized_full",
+    "freq_4 against quantized_full",
+    "quantized_full against native_full"
+  ],
+  "non_inferiority": {
+    "tolerance_points": 2.0,
+    "estimand": "suite success of the frequency arm minus suite success of quantized_full",
+    "test": "task-level paired difference over the ten tasks of a suite, one-sided exact sign-flip permutation test of the hypothesis that the mean task difference is at most minus 2 points, level 0.025, with the episode-level paired win and loss counts reported beside it",
+    "decision": "a frequency arm is non-inferior on a suite when the test rejects at level 0.025"
+  },
+  "operating_point_rule": "freq_2 is the reported operating point unless its Goal success falls more than 2 points below quantized_full, in which case freq_4 is the reported operating point",
+  "quantization_control_rule": "quantized_full is compared with native_full on the same pairing unit and reported beside the frequency arms",
+  "analysis_owner": "analyze_openvla_oft_official_scale.py extended to the new arms"
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "dsat-openvla-oft-precision-prefix-pilot-v1",
+  "frozen_date_utc": "2026-10-02",
+  "question": "How do coefficient quantization precision and retained temporal frequency rows jointly affect paired closed-loop success and serialized communication?",
+  "suite": "libero_goal",
+  "task_ids": [
+    0,
+    9
+  ],
+  "task_selection": "First and last official suite task indices, fixed before the new precision runs.",
+  "initial_state_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "seed": 7,
+  "frequency_rows": [
+    2,
+    8
+  ],
+  "quantization_scales": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "quantizer": "round(s * temporal_dct(action_chunk)); inverse scaling by s",
+  "conditions": 6,
+  "episodes_per_condition": 20,
+  "planned_episodes": 120,
+  "runtime": {
+    "checkpoint_revision": "c2d0f9fbbd82674683b397ff923168a12f6a307b",
+    "openvla_oft_revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+    "libero_revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "asset_manifest": "openvla-oft-libero-assets.json",
+    "open_loop_steps": 8,
+    "gripper": "Same DCT reconstruction path as all other action coordinates."
+  },
+  "canary": {
+    "task_id": 0,
+    "quantization_scale": 1.0,
+    "frequency_rows": 2,
+    "initial_state_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inclusion": "The completed canary is the first immutable panel coordinate."
+  },
+  "resources": {
+    "gpus_per_job": 1,
+    "maximum_parallel_jobs": 2,
+    "planned_jobs": 12,
+    "maximum_runtime_seconds_per_job": 1200,
+    "maximum_queue_seconds_per_job": 3600,
+    "maximum_allocated_gpu_hours": 4
+  },
+  "stopping": "Stop each job after its ten fixed episodes or the runtime deadline. Preserve every completed episode, timeout and failed attempt. Admit the remaining eleven coordinates after the canary confirms the new runtime path. The fixed panel has no outcome-dependent stopping rule. Infrastructure retry requires remaining aggregate GPU budget.",
+  "primary_estimands": [
+    "Success count for each scale and row count over the fixed 20 paired initial states.",
+    "Within-scale paired wins and losses for k=2 against k=8.",
+    "Within-k paired wins and losses for each new scale against scale 10."
+  ],
+  "secondary_estimands": [
+    "Task-level success counts.",
+    "Total serialized bits per completed episode and bit distribution per policy call.",
+    "Quantization error and total reconstruction error per call.",
+    "CPU wall-clock encoder and decoder elapsed time per call on the allocated worker."
+  ],
+  "timing_scope": "Encoding includes DCT, integer quantization, full progressive stream construction and selected stream materialization. Decoding includes header validation, parsing and inverse DCT. Timing excludes policy inference, candidate binding, network transport and simulator stepping. The Python perf_counter clock measures elapsed wall time.",
+  "analysis": "Keep official task and initial-state pairing. Report complete-pair denominators and partial counts. Sum per-episode bits before condition averaging. Report the task-specific empirical distributions; aggregate latency by episode before combining tasks. Record CPU, GPU, package versions and execution timestamps from the existing runtime probe.",
+  "scope": "Two-task precision sensitivity pilot. The initial states belong to the previously evaluated official cohort. The new precision interventions use a freshly executed matched runtime. Generalization to the full suite and unseen initial states remains unmeasured.",
+  "historical_coverage": "Committed closed-loop frequency shards use quantization scale 10. New scale 1 and scale 100 coordinates have no completed records in the repository. Existing failed runtime attempts and primary scale 10 results retain their original files."
+}

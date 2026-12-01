@@ -1,0 +1,61 @@
+{
+  "schema": "dsat-openvla-oft-every-chunk-extensions-protocol-v1",
+  "frozen_date_utc": "2026-11-07",
+  "registered_before_any_result": true,
+  "question": "Four extensions of the every-chunk study on the H200 runtime of openvla-oft-second-seed-protocol.json and openvla-oft-equal-bit-codes-protocol.json: (a) does the Goal result replicate at a second seed, (b) does a single cosine row keep success, (c) at the four-row coefficient payload on LIBERO-10, how do four waypoints and 4-bit binning compare with four cosine rows, and (d) does the operating point hold on LIBERO-Object, the fourth official suite?",
+  "policy": "OpenVLA-OFT official LIBERO checkpoints at the revisions of openvla-oft-frequency-truncation-preregistration.json; LIBERO-Object at moojink/openvla-7b-oft-finetuned-libero-object revision 4c89574e1c538b6c102f43f0526d60a9d3650148, every LFS file checked against its published SHA-256",
+  "runtime": "an H200 server, the runtime under $ROOT that ran the second-seed and equal-bit shards; launcher run_openvla_oft_jobs.sh every-chunk-extensions; thread caps and no rollout video change CPU threads and logging only",
+  "protocol": {
+    "tasks_per_suite": 10,
+    "initial_states_per_task": 50,
+    "episodes_per_suite_per_arm": 500,
+    "pairing_unit": "the same suite, task, official initial-state index and seed across arms"
+  },
+  "studies": {
+    "goal_second_seed": {
+      "arms": [
+        "quantized_full (--frequency-rows 8)",
+        "freq_2",
+        "freq_4"
+      ],
+      "seed": "evaluation seed 8 and environment seed 8, as the second seed of openvla-oft-second-seed-protocol.json",
+      "decision_rule": "Goal replicates if freq_2 passes the registered test against quantized_full at seed 8. Pooled over the seed-7 H200 equal-bit arms (quantized_full, freq_2) and seed 8 as 20 task-seed units, the registered test is reported for freq_2; freq_4 is reported at seed 8."
+    },
+    "one_row": {
+      "arms": [
+        "freq_1 (--frequency-rows 1)"
+      ],
+      "pairing": "Spatial and Goal at seed 7 with the quantized_full and freq_2 shards of openvla-oft-equal-bit-codes-protocol.json; LIBERO-10 at seeds 8 and 8 with the quantized_full, freq_2 and freq_4 shards of openvla-oft-second-seed-protocol.json",
+      "decision_rule": "The row count governs success if freq_1 falls at least 5 points below quantized_full on a suite with an exact two-sided paired sign test P <= 0.05, or fails the registered test on a suite where freq_2 passes it. If freq_1 passes the registered test on a suite, that suite's operating point is reported as one row."
+    },
+    "libero10_equal_bits": {
+      "bit_accounting": "Coefficient payload without the shared header and band fields: freq_4 sends 4 rows x 7 axes x 8 bits = 224 bits; time_samples_4 sends 4 steps x 7 axes x 8 bits = 224 bits; uniform_4 sends 8 steps x 7 axes x 4 bits = 224 bits.",
+      "arms": [
+        "time_samples_4 (steps 0, 2, 5 and 7 coded at scale 10, the others interpolated linearly; --time-samples 4)",
+        "uniform_4 (OpenVLA-style uniform bins at 4 bits over the checkpoint's [q01, q99] range; --uniform-bits 4)"
+      ],
+      "pairing": "seeds 8 and 8 with the quantized_full and freq_4 shards of openvla-oft-second-seed-protocol.json",
+      "uniform_4_schedule": "uniform_4 runs official initial states 0-9 of every task (100 episodes); it extends to all 50 only if it comes within 5 points of freq_4 on the same 100 pairs",
+      "decision_rule": {
+        "waypoints_equal": "time_samples_4 is within 1 point of freq_4 and passes the registered test against quantized_full",
+        "waypoints_worse": "time_samples_4 falls at least 2 points below freq_4 with an exact two-sided paired sign test P <= 0.05, or fails the registered test",
+        "uniform_worse": "uniform_4 falls at least 5 points below freq_4 with P <= 0.05",
+        "otherwise": "inconclusive at the run size; the paired counts are reported"
+      },
+      "uniform_4_pilot_result": "2026-11-07: uniform_4 succeeds on 94 of the 100 pilot episodes and freq_4 on 92 of the same states (5 paired wins, 3 losses), within 5 points, so uniform_4 extends to initial states 10-49 of every task (protocol libero10-uniform-extension, appended to the every-chunk queue)."
+    },
+    "libero_object": {
+      "arms": [
+        "native",
+        "quantized_full",
+        "freq_2",
+        "freq_4"
+      ],
+      "seed": 7,
+      "decision_rule": "The operating-point rule of openvla-oft-frequency-truncation-preregistration.json: two rows are the Object operating point if freq_2 passes the registered test against quantized_full; otherwise four rows are tested under the same rule."
+    }
+  },
+  "test": "the registered task-level one-sided sign-flip test at tolerance 2 points and level 0.025 against quantized_full, and the exact two-sided sign test on paired episodes for contrasts between codes",
+  "reporting": "Every completed episode is reported. A failed or missing shard is reported as missing; a shard stopped by the host reruns from episode 0 and replaces nothing that completed.",
+  "analysis_owner": "analyze_openvla_oft_official_scale.py"
+}
